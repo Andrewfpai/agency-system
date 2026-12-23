@@ -67,6 +67,35 @@ body{margin:0}
 </div>
 <button type="button" onClick="{{ goTonight }}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: #15171C; color: #FFFFFF; font: 600 16px Barlow, sans-serif; cursor: pointer">{{ band.button }}</button>
 </section>
+<sc-if value="{{ hasMissed }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 28px; text-transform: uppercase; color: #8C1D18">Missed</h2>
+<p style="margin: 0; font-size: 15px; color: #3E4553">The flight has left and this was not finished. Write what happened to close it.</p>
+</div>
+<div style="background: #FFFFFF; border: 2px solid #8C1D18; border-radius: 16px; padding: 4px 20px">
+<sc-for list="{{ missed }}" as="x" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 0; border-bottom: 1px solid #E3E6EB">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 17px; font-weight: 600">{{ x.name }}</span>
+<span style="font-size: 15px; font-weight: 600; color: #8C1D18">{{ x.why }}</span>
+<span style="font-size: 14px; color: #555D6B">{{ x.route }}, {{ x.airline }}, departed {{ x.depText }}</span>
+<span style="font-size: 14px; color: #555D6B">WhatsApp {{ x.phone }} · PJ: {{ x.pj }}</span>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">What happened?
+<input type="text" aria-label="What happened to {{ x.name }}?" placeholder="Example: checked in at the airport" value="{{ x.note }}" onChange="{{ x.setNote }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #8A91A0; border-radius: 8px; background: #FFFFFF; color: #15171C; font: 500 16px Barlow, sans-serif"></label>
+<sc-if value="{{ x.error }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #8C1D18; font-size: 15px; font-weight: 600">Write what happened first.</p></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px">
+<button type="button" onClick="{{ x.open }}" aria-label="Details for {{ x.name }}" style="min-height: 46px; padding: 0 10px; border: 0; background: transparent; color: #15171C; font: 600 15px Barlow, sans-serif; text-decoration: underline; cursor: pointer">Details</button>
+<button type="button" onClick="{{ x.close }}" aria-label="Save and close: {{ x.name }}" style="min-height: 46px; padding: 0 16px; border: 0; border-radius: 8px; background: #8C1D18; color: #FFFFFF; font: 600 15px Barlow, sans-serif; cursor: pointer">Save and close</button>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
 <section style="display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 28px; text-transform: uppercase">1 · Check in now</h2>
 <sc-if value="{{ noNow }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 20px; border-radius: 14px; background: #FFFFFF; font-size: 16px">Nobody to check in right now.</p></sc-if>
@@ -342,7 +371,7 @@ body{margin:0}
 class Component extends DCLogic {
   state = {
     screen: null, openId: 'b1', msg: '', undo: null, copied: '', error: '', nextId: 100,
-    clock: null, reopen: '2026-12-30T08:00', sent: '',
+    clock: null, reopen: '2026-12-30T08:00', sent: '', notes: {}, noteError: '',
     airlines: [
       { id: 'airasia', name: 'AirAsia', hours: '48', closes: '1', site: 'airasia.com', ok: false },
       { id: 'citilink', name: 'Citilink', hours: '24', closes: '2.5', site: 'citilink.co.id', ok: false },
@@ -445,7 +474,8 @@ class Component extends DCLogic {
   // Which dashboard group a passenger belongs to for one flight.
   group(st, t) {
     const now = this.nowMs();
-    if (st === 'sent' || st === 'told' || now >= t.dep) return 'done';
+    if (st === 'sent' || st === 'told' || st === 'closed') return 'done';
+    if (now >= t.dep) return 'missed';
     if (st === 'checked') return 'send';
     if (st === 'airport') return 'airport';
     if (now < t.opens) return 'coming';
@@ -468,6 +498,24 @@ class Component extends DCLogic {
         })
       };
     });
+  }
+
+  // A missed passenger stays on the dashboard until someone writes what happened.
+  closeMissed(bId, fId, name, key) {
+    const note = (this.state.notes[key] || '').trim();
+    if (!note) { this.setState({ noteError: key }); return; }
+    this.setState((s) => ({
+      undo: s.bookings, msg: name + ': closed. ' + note, noteError: '',
+      bookings: s.bookings.map((x) => {
+        if (x.id !== bId) return x;
+        const f = x.flights.find((k) => k.id === fId);
+        return {
+          ...x,
+          pax: x.pax.map((p) => p.name === name ? { ...p, st: { ...p.st, [fId]: 'closed' } } : p),
+          log: [{ what: name + ': missed (' + f.from + '-' + f.to + '). ' + note, who: 'You', at: this.date(this.nowMs()) }, ...x.log]
+        };
+      })
+    }));
   }
 
   go(screen, openId) {
@@ -498,7 +546,7 @@ class Component extends DCLogic {
       const by = {};
       b.pax.forEach((p) => {
         const g = this.group(p.st[f.id], t);
-        if (g === 'done' || (g === 'coming' && t.opens >= back)) return;
+        if (g === 'done' || g === 'missed' || (g === 'coming' && t.opens >= back)) return;
         (by[g] = by[g] || []).push(p.name);
       });
       Object.keys(by).forEach((g) => {
@@ -558,14 +606,14 @@ class Component extends DCLogic {
     const s = this.state;
     const now = this.nowMs();
     const screen = s.screen || this.props.screen || 'dash';
-    const lists = { now: [], send: [], airport: [], coming: [] };
-    const count = { now: 0, send: 0, airport: 0, coming: 0 };
+    const lists = { missed: [], now: [], send: [], airport: [], coming: [] };
+    const count = { missed: 0, now: 0, send: 0, airport: 0, coming: 0 };
 
     s.bookings.forEach((b) => b.flights.forEach((f) => {
       const t = this.times(f);
       const a = this.airline(f.airline);
       const base = { code: b.code, pj: b.pj, route: f.from + ' → ' + f.to, airline: a.name, no: f.no, depText: this.date(t.dep), t: t, open: () => this.go('detail', b.id) };
-      const by = { now: [], send: [], airport: [], coming: [], done: [] };
+      const by = { missed: [], now: [], send: [], airport: [], coming: [], done: [] };
       b.pax.forEach((p) => by[this.group(p.st[f.id], t)].push(p));
       Object.keys(count).forEach((k) => { count[k] += by[k].length; });
 
@@ -582,6 +630,15 @@ class Component extends DCLogic {
           pax: by.now.map((p) => ({ name: p.name, done: () => this.mark(b.id, f.id, [p.name], 'checked'), airport: () => this.mark(b.id, f.id, [p.name], 'airport') }))
         });
       }
+      const why = { wait: 'Not marked as checked in', checked: 'Boarding pass not marked as sent', airport: 'Not marked as told to use the airport counter' };
+      by.missed.forEach((p) => {
+        const key = b.id + '-' + f.id + '-' + p.name;
+        lists.missed.push({
+          ...base, name: p.name, phone: b.phone, why: why[p.st[f.id]], note: s.notes[key] || '', error: s.noteError === key,
+          setNote: (e) => { const v = e.target.value; this.setState((q) => ({ notes: { ...q.notes, [key]: v }, noteError: '' })); },
+          close: () => this.closeMissed(b.id, f.id, p.name, key)
+        });
+      });
       const row = (p, to, actLabel) => ({
         ...base, name: p.name, phone: b.phone, actLabel: actLabel,
         info: base.route + ', ' + a.name + ', departs ' + base.depText,
@@ -602,6 +659,7 @@ class Component extends DCLogic {
         });
       }
     }));
+    lists.missed.sort((x, y) => x.t.dep - y.t.dep);
     lists.now.sort((x, y) => x.t.closes - y.t.closes);
     lists.send.sort((x, y) => x.t.dep - y.t.dep);
     lists.airport.sort((x, y) => x.t.dep - y.t.dep);
@@ -611,7 +669,8 @@ class Component extends DCLogic {
       wait: ['Waiting', '#E9EBEF', '#3E4553'], now: ['Check in now', '#FFC627', '#15171C'],
       checked: ['Checked in, pass not sent', '#FFF1C2', '#4A3900'], sent: ['Boarding pass sent', '#D9F2E3', '#0B5D3B'],
       airport: ['Must check in at airport', '#FBDDD3', '#7A2410'], told: ['Told: airport counter', '#D9F2E3', '#0B5D3B'],
-      late: ['Online check-in closed', '#FBDDD3', '#7A2410']
+      late: ['Online check-in closed', '#FBDDD3', '#7A2410'],
+      missed: ['Missed', '#8C1D18', '#FFFFFF'], closed: ['Missed, explained', '#E9EBEF', '#3E4553']
     };
     const b = s.bookings.find((x) => x.id === s.openId) || s.bookings[0];
     const detail = {
@@ -621,11 +680,11 @@ class Component extends DCLogic {
         const a = this.airline(f.airline);
         return {
           route: f.from + ' → ' + f.to, airline: a.name, no: f.no, depText: this.date(t.dep),
-          windowText: now < t.opens ? 'Check-in reminder ' + this.date(t.opens) : now < t.closes ? 'Closes in ' + this.left(t.closes - now) : 'Online check-in closed',
+          windowText: now < t.opens ? 'Check-in reminder ' + this.date(t.opens) : now < t.closes ? 'Closes in ' + this.left(t.closes - now) : now < t.dep ? 'Online check-in closed' : 'Flight has left',
           pax: b.pax.map((p) => {
             const st = p.st[f.id];
             const g = this.group(st, t);
-            const key = st === 'wait' ? (g === 'now' ? 'now' : g === 'airport' ? 'late' : 'wait') : st;
+            const key = g === 'missed' ? 'missed' : st === 'wait' ? (g === 'now' ? 'now' : g === 'airport' ? 'late' : 'wait') : st;
             const act = (label, to, main) => ({ label: label, bg: main ? '#15171C' : '#FFFFFF', ink: main ? '#FFFFFF' : '#15171C', go: () => this.mark(b.id, f.id, [p.name], to) });
             const acts = { now: [act('Checked in', 'checked', true), act('Airport', 'airport', false)], send: [act('Boarding pass sent', 'sent', true)], airport: [act('Passenger told', 'told', true)] }[g] || [];
             return { name: p.name, status: chips[key][0], bg: chips[key][1], ink: chips[key][2], acts: acts };
@@ -702,10 +761,11 @@ class Component extends DCLogic {
       goTonight: () => this.goTonight(), clock: this.clock(), setClock: (e) => this.setState({ clock: e.target.value, msg: '', undo: null }),
       night: night, band: band,
       goDash: () => this.go('dash'), goAdd: () => this.go('add'), goAirlines: () => this.go('airlines'),
-      tiles: [
+      tiles: (count.missed ? [{ n: count.missed, label: 'Missed', bg: '#8C1D18', edge: '#C9524A', ink: '#FFFFFF' }] : []).concat([
         { n: count.now, label: 'Check in now', bg: '#FFC627', edge: '#FFC627', ink: '#15171C' },
         { n: count.send, label: 'Send pass', ...dark }, { n: count.airport, label: 'Airport', ...dark }, { n: count.coming, label: 'Coming up', ...dark }
-      ],
+      ]),
+      missed: lists.missed, hasMissed: lists.missed.length > 0,
       msg: s.msg, msgDisplay: s.msg ? 'flex' : 'none', canUndo: !!s.undo,
       undo: () => this.setState((q) => ({ bookings: q.undo || q.bookings, undo: null, msg: 'Undone.' })),
       now: lists.now, noNow: !lists.now.length, coming: lists.coming,

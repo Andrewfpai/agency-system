@@ -13,6 +13,7 @@ Staff check passengers in by hand on each airline's website. Every airline opens
 - Bookings with several passengers and several flights
 - A dashboard that shows who to check in now, with the closest deadline first
 - A separate status for each passenger: checked in, boarding pass sent, or must check in at the airport
+- A Missed list for flights that left before everything was finished, kept until someone writes what happened
 - A person in charge (*penanggung jawab*, PJ) for every booking
 - One email before closing time, listing what must be done tonight and what can wait
 - A history of who did what
