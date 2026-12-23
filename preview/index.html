@@ -28,7 +28,12 @@ body{margin:0}
 <button type="button" onClick="{{ goAdd }}" style="min-height: 48px; padding: 0; border: 0; border-bottom: 3px solid {{ lineAdd }}; background: transparent; color: #FFFFFF; font: 600 16px Barlow, sans-serif; cursor: pointer">Add booking</button>
 <button type="button" onClick="{{ goAirlines }}" style="min-height: 48px; padding: 0; border: 0; border-bottom: 3px solid {{ lineAirlines }}; background: transparent; color: #FFFFFF; font: 600 16px Barlow, sans-serif; cursor: pointer">Airlines</button>
 <button type="button" onClick="{{ goTonight }}" style="min-height: 48px; padding: 0; border: 0; border-bottom: 3px solid {{ lineTonight }}; background: transparent; color: #FFFFFF; font: 600 16px Barlow, sans-serif; cursor: pointer">Tonight's email</button>
+<sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ goActivity }}" style="min-height: 48px; padding: 0; border: 0; border-bottom: 3px solid {{ lineActivity }}; background: transparent; color: #FFFFFF; font: 600 16px Barlow, sans-serif; cursor: pointer">Activity</button>
+</sc-if>
 </div>
+<label style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; color: #C5CBD6">Signed in as
+<select value="{{ user }}" onChange="{{ setUser }}" style="min-height: 44px; padding: 0 10px; border: 1px solid #5A6170; border-radius: 8px; background: #1D2027; color: #FFC627; font: 600 15px Barlow, sans-serif"><option value="Fitri">Fitri</option><option value="Wulan">Wulan</option><option value="Tono">Tono</option><option value="Admin">Admin</option></select></label>
 <label style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; color: #C5CBD6">Preview time
 <select value="{{ clock }}" onChange="{{ setClock }}" style="min-height: 44px; padding: 0 10px; border: 1px solid #5A6170; border-radius: 8px; background: #1D2027; color: #FFC627; font: 500 14px 'JetBrains Mono', ui-monospace, monospace"><option value="2026-12-29T10:00">Tue 29 Dec, 10:00</option><option value="2026-12-29T17:00">Tue 29 Dec, 17:00</option></select></label>
 </nav>
@@ -107,14 +112,14 @@ body{margin:0}
 <h3 style="margin: 0; font: 700 26px/1.1 'JetBrains Mono', ui-monospace, monospace">{{ f.route }}</h3>
 <span style="font-size: 15px; font-weight: 600">{{ f.airline }} {{ f.no }}</span>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; font-size: 15px; color: #555D6B"><span>Departs {{ f.depText }}</span><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: #E9EBEF; color: #15171C; font-size: 14px; font-weight: 600">PJ: {{ f.pj }}</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; font-size: 15px; color: #555D6B"><span style="display: flex; flex-direction: column; gap: 2px"><span>Departs {{ f.depText }}</span><span>{{ f.sizeText }}</span></span><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: #E9EBEF; color: #15171C; font-size: 14px; font-weight: 600">PJ: {{ f.pj }}</span></div>
 <div style="display: flex; flex-direction: column">
 <sc-for list="{{ f.pax }}" as="p" hint-placeholder-count="1">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 0; border-top: 1px solid #E3E6EB">
-<span style="flex: 1 1 130px; font-size: 17px; font-weight: 600">{{ p.name }}</span>
+<span style="flex: 1 1 105px; font-size: 16px; font-weight: 600">{{ p.name }}</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" onClick="{{ p.done }}" aria-label="Checked in: {{ p.name }}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: #15171C; color: #FFFFFF; font: 600 15px Barlow, sans-serif; cursor: pointer">Checked in</button>
-<button type="button" onClick="{{ p.airport }}" aria-label="Must go to airport: {{ p.name }}" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #8A91A0; border-radius: 8px; background: #FFFFFF; color: #15171C; font: 600 15px Barlow, sans-serif; cursor: pointer">Airport</button>
+<button type="button" onClick="{{ p.done }}" aria-label="Checked in: {{ p.name }}" style="min-height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: #15171C; color: #FFFFFF; font: 600 14px Barlow, sans-serif; cursor: pointer">Checked in</button>
+<button type="button" onClick="{{ p.airport }}" aria-label="Check in at airport: {{ p.name }}" style="min-height: 44px; padding: 0 9px; border: 1.5px solid #8A91A0; border-radius: 8px; background: #FFFFFF; color: #15171C; font: 600 14px Barlow, sans-serif; cursor: pointer">Check in at airport</button>
 </div>
 </div>
 </sc-for>
@@ -131,7 +136,7 @@ body{margin:0}
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; margin-top: auto">
 <button type="button" onClick="{{ f.copy }}" aria-label="Copy booking code {{ f.code }}" style="min-height: 44px; border: 1.5px solid #15171C; border-radius: 8px; background: transparent; color: #15171C; font: 700 15px 'JetBrains Mono', ui-monospace, monospace; cursor: pointer">{{ f.copyLabel }}</button>
-<a href="{{ f.url }}" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; background: #15171C; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none">Open airline site</a>
+<a href="{{ f.url }}" target="_blank" rel="noopener" onClick="{{ f.site }}" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; background: #15171C; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none">Open airline site</a>
 <button type="button" onClick="{{ f.open }}" aria-label="Details of booking {{ f.code }}" style="min-height: 44px; border: 0; background: transparent; color: #15171C; font: 600 15px Barlow, sans-serif; text-decoration: underline; cursor: pointer">Details</button>
 </div>
 </div>
@@ -280,16 +285,9 @@ body{margin:0}
 </section>
 </sc-for>
 </div>
-<aside aria-label="Person in charge and history" style="flex: 1 1 290px; box-sizing: border-box; padding: 22px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(21,23,28,.1), 0 10px 28px rgba(21,23,28,.08); display: flex; flex-direction: column; gap: 14px">
+<aside aria-label="Person in charge" style="flex: 1 1 290px; box-sizing: border-box; padding: 22px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(21,23,28,.1), 0 10px 28px rgba(21,23,28,.08); display: flex; flex-direction: column; gap: 14px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Penanggung jawab (PJ)
 <select value="{{ detail.pj }}" onChange="{{ detail.setPj }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #8A91A0; border-radius: 8px; background: #FFFFFF; color: #15171C; font: 500 16px Barlow, sans-serif"><option value="Fitri">Fitri</option><option value="Wulan">Wulan</option><option value="Tono">Tono</option></select></label>
-<h2 style="margin: 8px 0 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 24px; text-transform: uppercase">Who did what</h2>
-<sc-for list="{{ detail.log }}" as="h" hint-placeholder-count="2">
-<div style="display: flex; flex-direction: column; gap: 2px; padding-top: 12px; border-top: 1px solid #E3E6EB">
-<span style="font-size: 15px; font-weight: 600">{{ h.what }}</span>
-<span style="font-size: 14px; color: #555D6B">{{ h.who }}, {{ h.at }}</span>
-</div>
-</sc-for>
 </aside>
 </div>
 </sc-if>
@@ -364,14 +362,61 @@ body{margin:0}
 </article>
 </div>
 </sc-if>
+
+<sc-if value="{{ isActivity }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 20px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Clicked by
+<select value="{{ activity.who }}" onChange="{{ activity.setWho }}" style="min-width: 180px; min-height: 46px; padding: 0 12px; border: 1.5px solid #8A91A0; border-radius: 8px; background: #FFFFFF; color: #15171C; font: 500 16px Barlow, sans-serif"><option value="">Everyone</option><option value="Fitri">Fitri</option><option value="Wulan">Wulan</option><option value="Tono">Tono</option><option value="Admin">Admin</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Show
+<select value="{{ activity.kind }}" onChange="{{ activity.setKind }}" style="min-width: 220px; min-height: 46px; padding: 0 12px; border: 1.5px solid #8A91A0; border-radius: 8px; background: #FFFFFF; color: #15171C; font: 500 16px Barlow, sans-serif"><option value="checkin">Check-in history</option><option value="">Every button</option></select></label>
+<span style="padding-bottom: 12px; font-size: 15px; color: #3E4553">{{ activity.countText }}</span>
+</div>
+<div style="overflow-x: auto; background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(21,23,28,.1), 0 10px 28px rgba(21,23,28,.08)">
+<table style="width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; font-size: 16px">
+<thead><tr>
+<th scope="col" style="width: 18%; padding: 14px 20px; text-align: left; font-size: 14px; background: #15171C; color: #FFFFFF">Time</th>
+<th scope="col" style="width: 13%; padding: 14px 20px; text-align: left; font-size: 14px; background: #15171C; color: #FFFFFF">Clicked by</th>
+<th scope="col" style="width: 31%; padding: 14px 20px; text-align: left; font-size: 14px; background: #15171C; color: #FFFFFF">What they did</th>
+<th scope="col" style="width: 19%; padding: 14px 20px; text-align: left; font-size: 14px; background: #15171C; color: #FFFFFF">Passenger</th>
+<th scope="col" style="width: 19%; padding: 14px 20px; text-align: left; font-size: 14px; background: #15171C; color: #FFFFFF">Booking</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{ activity.rows }}" as="v" hint-placeholder-count="6">
+<tr>
+<td style="padding: 13px 20px; border-bottom: 1px solid #E3E6EB; font-size: 15px">{{ v.at }}</td>
+<td style="padding: 13px 20px; border-bottom: 1px solid #E3E6EB; font-weight: 600">{{ v.who }}</td>
+<td style="padding: 13px 20px; border-bottom: 1px solid #E3E6EB">{{ v.what }}</td>
+<td style="padding: 13px 20px; border-bottom: 1px solid #E3E6EB">{{ v.name }}</td>
+<td style="padding: 13px 20px; border-bottom: 1px solid #E3E6EB; font-size: 15px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font: 700 15px 'JetBrains Mono', ui-monospace, monospace">{{ v.code }}</span><span style="color: #555D6B">{{ v.route }}</span></div></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{ activity.empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 20px; font-size: 16px">No clicks to show.</p></sc-if>
+</div>
+</section>
+</sc-if>
 </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["dash","add","detail","airlines","tonight"],"default":"dash"},"$preview":{"width":1360,"height":1840}}'>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["dash","add","detail","airlines","tonight","activity"],"default":"dash"},"$preview":{"width":1360,"height":1900}}'>
 class Component extends DCLogic {
   state = {
     screen: null, openId: 'b1', msg: '', undo: null, copied: '', error: '', nextId: 100,
-    clock: null, reopen: '2026-12-30T08:00', sent: '', notes: {}, noteError: '',
+    clock: null, reopen: '2026-12-30T08:00', sent: '', notes: {}, noteError: '', user: null, whoFilter: '', kindFilter: 'checkin',
+    activity: [
+      { ms: new Date('2026-12-29T09:40').getTime(), who: 'Fitri', what: 'Checked in', name: 'Hendra Gunawan', code: 'T2HX6L', route: 'SUB → BPN', checkin: true },
+      { ms: new Date('2026-12-29T09:10').getTime(), who: 'Fitri', what: 'Must check in at airport', name: 'Andi Wijaya', code: 'F8ZC5V', route: 'SUB → DPS', checkin: true },
+      { ms: new Date('2026-12-28T13:20').getTime(), who: 'Wulan', what: 'Checked in', name: 'Dewi Lestari', code: 'M9QK3R', route: 'SUB → KUL', checkin: true },
+      { ms: new Date('2026-12-28T11:50').getTime(), who: 'Fitri', what: 'Added booking', name: '', code: 'W3RT8N', route: '', checkin: false },
+      { ms: new Date('2026-12-24T15:30').getTime(), who: 'Wulan', what: 'Added booking', name: '', code: 'B6YN1C', route: '', checkin: false },
+      { ms: new Date('2026-12-23T11:15').getTime(), who: 'Fitri', what: 'Added booking', name: '', code: 'T2HX6L', route: '', checkin: false },
+      { ms: new Date('2026-12-22T09:30').getTime(), who: 'Wulan', what: 'Added booking', name: '', code: 'P4WD9B', route: '', checkin: false },
+      { ms: new Date('2026-12-21T14:05').getTime(), who: 'Fitri', what: 'Added booking', name: '', code: 'K7M2QX', route: '', checkin: false },
+      { ms: new Date('2026-12-20T16:45').getTime(), who: 'Fitri', what: 'Added booking', name: '', code: 'F8ZC5V', route: '', checkin: false },
+      { ms: new Date('2026-12-18T10:00').getTime(), who: 'Wulan', what: 'Added booking', name: '', code: 'M9QK3R', route: '', checkin: false }
+    ],
     airlines: [
       { id: 'airasia', name: 'AirAsia', hours: '48', closes: '1', site: 'airasia.com', ok: false },
       { id: 'citilink', name: 'Citilink', hours: '24', closes: '2.5', site: 'citilink.co.id', ok: false },
@@ -391,41 +436,25 @@ class Component extends DCLogic {
           { name: 'Rina Santoso', st: { f1: 'wait', f2: 'wait' } },
           { name: 'Dimas Santoso', st: { f1: 'wait', f2: 'wait' } },
           { name: 'Sari Santoso', st: { f1: 'wait', f2: 'wait' } }
-        ],
-        log: [{ what: 'Booking added', who: 'Fitri', at: 'Mon 21 Dec, 14:05' }] },
+        ] },
       { id: 'b2', code: 'P4WD9B', pj: 'Wulan', phone: '0812 0000 0102',
         flights: [{ id: 'f1', airline: 'garuda', no: 'GA 000', from: 'SUB', to: 'CGK', dep: '2026-12-29T16:45', hours: '48' }],
-        pax: [{ name: 'Siti Rahma', st: { f1: 'wait' } }],
-        log: [{ what: 'Booking added', who: 'Wulan', at: 'Tue 22 Dec, 09:30' }] },
+        pax: [{ name: 'Siti Rahma', st: { f1: 'wait' } }] },
       { id: 'b3', code: 'T2HX6L', pj: 'Fitri', phone: '0812 0000 0103',
         flights: [{ id: 'f1', airline: 'lion', no: 'JT 000', from: 'SUB', to: 'BPN', dep: '2026-12-29T19:30', hours: '12' }],
-        pax: [{ name: 'Hendra Gunawan', st: { f1: 'checked' } }, { name: 'Lina Gunawan', st: { f1: 'wait' } }],
-        log: [
-          { what: 'Hendra Gunawan: checked in (SUB-BPN)', who: 'Fitri', at: 'Tue 29 Dec, 09:40' },
-          { what: 'Booking added', who: 'Fitri', at: 'Wed 23 Dec, 11:15' }
-        ] },
+        pax: [{ name: 'Hendra Gunawan', st: { f1: 'checked' } }, { name: 'Lina Gunawan', st: { f1: 'wait' } }] },
       { id: 'b4', code: 'M9QK3R', pj: 'Wulan', phone: '0812 0000 0104',
         flights: [{ id: 'f1', airline: 'airasia', no: 'QZ 000', from: 'SUB', to: 'KUL', dep: '2026-12-30T11:30', hours: '48' }],
-        pax: [{ name: 'Dewi Lestari', st: { f1: 'checked' } }],
-        log: [
-          { what: 'Dewi Lestari: checked in (SUB-KUL)', who: 'Wulan', at: 'Mon 28 Dec, 13:20' },
-          { what: 'Booking added', who: 'Wulan', at: 'Fri 18 Dec, 10:00' }
-        ] },
+        pax: [{ name: 'Dewi Lestari', st: { f1: 'checked' } }] },
       { id: 'b5', code: 'F8ZC5V', pj: 'Tono', phone: '0812 0000 0105',
         flights: [{ id: 'f1', airline: 'citilink', no: 'QG 000', from: 'SUB', to: 'DPS', dep: '2026-12-29T18:20', hours: '24' }],
-        pax: [{ name: 'Andi Wijaya', st: { f1: 'airport' } }],
-        log: [
-          { what: 'Andi Wijaya: must check in at airport (SUB-DPS)', who: 'Fitri', at: 'Tue 29 Dec, 09:10' },
-          { what: 'Booking added', who: 'Fitri', at: 'Sun 20 Dec, 16:45' }
-        ] },
+        pax: [{ name: 'Andi Wijaya', st: { f1: 'airport' } }] },
       { id: 'b6', code: 'B6YN1C', pj: 'Tono', phone: '0812 0000 0106',
         flights: [{ id: 'f1', airline: 'lion', no: 'JT 001', from: 'SUB', to: 'UPG', dep: '2026-12-30T08:40', hours: '12' }],
-        pax: [{ name: 'Maria Tan', st: { f1: 'wait' } }],
-        log: [{ what: 'Booking added', who: 'Wulan', at: 'Thu 24 Dec, 15:30' }] },
+        pax: [{ name: 'Maria Tan', st: { f1: 'wait' } }] },
       { id: 'b7', code: 'W3RT8N', pj: 'Wulan', phone: '0812 0000 0107',
         flights: [{ id: 'f1', airline: 'transnusa', no: '8B 000', from: 'SUB', to: 'PKN', dep: '2027-01-01T09:15', hours: '24' }],
-        pax: [{ name: 'Agus Salim', st: { f1: 'wait' } }],
-        log: [{ what: 'Booking added', who: 'Fitri', at: 'Mon 28 Dec, 11:50' }] }
+        pax: [{ name: 'Agus Salim', st: { f1: 'wait' } }] }
     ],
     form: {
       code: 'R5NB2K', phone: '0812 0000 0108', pj: 'Fitri', names: ['Yuni Pratiwi', 'Bayu Pratiwi'],
@@ -438,6 +467,19 @@ class Component extends DCLogic {
 
   // The preview clock is fixed: 10:00 for the working day, 17:00 for closing time.
   clock() { return this.state.clock || (this.props.screen === 'tonight' ? '2026-12-29T17:00' : '2026-12-29T10:00'); }
+
+  user() { return this.state.user || (this.props.screen === 'activity' ? 'Admin' : 'Fitri'); }
+
+  // Every button that does something adds one line here: who, what, when.
+  // Lines are never removed, not even by Undo. "key" only joins typing in one field into one line.
+  record(entry) {
+    this.setState((s) => {
+      const line = { ms: this.nowMs(), who: this.user(), name: '', code: '', route: '', checkin: false, ...entry };
+      const top = s.activity[0];
+      const same = line.key && top && top.key === line.key && top.who === line.who;
+      return { activity: [line, ...(same ? s.activity.slice(1) : s.activity)] };
+    });
+  }
 
   nowMs() { return new Date(this.clock()).getTime(); }
 
@@ -483,37 +525,31 @@ class Component extends DCLogic {
   }
 
   mark(bId, fId, names, to) {
-    const words = { checked: 'checked in', sent: 'boarding pass sent', airport: 'must check in at airport', told: 'told to go to the airport counter' };
-    this.setState((s) => {
-      const b = s.bookings.find((x) => x.id === bId);
-      const f = b.flights.find((x) => x.id === fId);
-      const text = names.join(', ') + ': ' + words[to];
-      return {
-        undo: s.bookings,
-        msg: text,
-        bookings: s.bookings.map((x) => x.id !== bId ? x : {
-          ...x,
-          pax: x.pax.map((p) => names.includes(p.name) ? { ...p, st: { ...p.st, [fId]: to } } : p),
-          log: [{ what: text + ' (' + f.from + '-' + f.to + ')', who: 'You', at: this.date(this.nowMs()) }, ...x.log]
-        })
-      };
-    });
+    const words = { checked: 'Checked in', sent: 'Boarding pass sent', airport: 'Must check in at airport', told: 'Passenger told to check in at airport' };
+    const b = this.state.bookings.find((x) => x.id === bId);
+    const f = b.flights.find((x) => x.id === fId);
+    names.slice().reverse().forEach((n) => this.record({ what: words[to], name: n, code: b.code, route: f.from + ' → ' + f.to, checkin: true }));
+    this.setState((s) => ({
+      undo: s.bookings, undoOf: { what: 'Undid: ' + words[to], name: names.join(', '), code: b.code, route: f.from + ' → ' + f.to, checkin: true },
+      msg: names.join(', ') + ': ' + words[to].charAt(0).toLowerCase() + words[to].slice(1),
+      bookings: s.bookings.map((x) => x.id !== bId ? x : {
+        ...x, pax: x.pax.map((p) => names.includes(p.name) ? { ...p, st: { ...p.st, [fId]: to } } : p)
+      })
+    }));
   }
 
   // A missed passenger stays on the dashboard until someone writes what happened.
   closeMissed(bId, fId, name, key) {
     const note = (this.state.notes[key] || '').trim();
     if (!note) { this.setState({ noteError: key }); return; }
+    const b = this.state.bookings.find((x) => x.id === bId);
+    const f = b.flights.find((x) => x.id === fId);
+    const about = { name: name, code: b.code, route: f.from + ' → ' + f.to, checkin: true };
+    this.record({ what: 'Closed missed: ' + note, ...about });
     this.setState((s) => ({
-      undo: s.bookings, msg: name + ': closed. ' + note, noteError: '',
-      bookings: s.bookings.map((x) => {
-        if (x.id !== bId) return x;
-        const f = x.flights.find((k) => k.id === fId);
-        return {
-          ...x,
-          pax: x.pax.map((p) => p.name === name ? { ...p, st: { ...p.st, [fId]: 'closed' } } : p),
-          log: [{ what: name + ': missed (' + f.from + '-' + f.to + '). ' + note, who: 'You', at: this.date(this.nowMs()) }, ...x.log]
-        };
+      undo: s.bookings, undoOf: { what: 'Undid: closed missed', ...about }, msg: name + ': closed. ' + note, noteError: '',
+      bookings: s.bookings.map((x) => x.id !== bId ? x : {
+        ...x, pax: x.pax.map((p) => p.name === name ? { ...p, st: { ...p.st, [fId]: 'closed' } } : p)
       })
     }));
   }
@@ -528,10 +564,18 @@ class Component extends DCLogic {
   }
 
   setPj(bId, pj) {
+    const b = this.state.bookings.find((x) => x.id === bId);
+    this.record({ what: 'Changed PJ from ' + b.pj + ' to ' + pj, code: b.code });
     this.setState((s) => ({
-      msg: 'PJ changed to ' + pj + '.', undo: s.bookings,
-      bookings: s.bookings.map((x) => x.id !== bId ? x : { ...x, pj: pj, log: [{ what: 'PJ changed from ' + x.pj + ' to ' + pj, who: 'You', at: this.date(this.nowMs()) }, ...x.log] })
+      msg: 'PJ changed to ' + pj + '.', undo: s.bookings, undoOf: { what: 'Undid: changed PJ', code: b.code },
+      bookings: s.bookings.map((x) => x.id !== bId ? x : { ...x, pj: pj })
     }));
+  }
+
+  undoLast() {
+    if (!this.state.undo) return;
+    this.record(this.state.undoOf);
+    this.setState((s) => ({ bookings: s.undo, undo: null, msg: 'Undone.' }));
   }
 
   // Everything unfinished before the office opens again, split by what cannot wait.
@@ -540,7 +584,7 @@ class Component extends DCLogic {
     const back = new Date(this.state.reopen).getTime();
     const must = [], wait = [];
     if (!(back > now)) return { ok: false, must: must, wait: wait };
-    const tasks = { now: 'Check in', coming: 'Check in', send: 'Send boarding pass', airport: 'Tell to use the airport counter' };
+    const tasks = { now: 'Check in', coming: 'Check in', send: 'Send boarding pass', airport: 'Tell passenger to check in at airport' };
     this.state.bookings.forEach((b) => b.flights.forEach((f) => {
       const t = this.times(f);
       const by = {};
@@ -566,6 +610,7 @@ class Component extends DCLogic {
   }
 
   copy(code) {
+    this.record({ what: 'Copied booking code', code: code });
     const ok = () => this.setState({ copied: code });
     const fail = () => this.setState({ msg: 'Could not copy here. The booking code is ' + code + '.', undo: null });
     try { navigator.clipboard.writeText(code).then(ok, fail); } catch (e) { fail(); }
@@ -591,11 +636,11 @@ class Component extends DCLogic {
     const flights = form.flights.map((f, i) => ({ ...f, id: 'f' + (i + 1), from: f.from.trim().toUpperCase(), to: f.to.trim().toUpperCase() }));
     const st = {};
     flights.forEach((f) => { st[f.id] = 'wait'; });
+    this.record({ what: 'Added booking', code: code });
     this.setState((s) => ({
       bookings: [...s.bookings, {
         id: 'b' + s.nextId, code: code, pj: form.pj, phone: form.phone.trim() || 'not filled in', flights: flights,
-        pax: names.map((n) => ({ name: n, st: { ...st } })),
-        log: [{ what: 'Booking added', who: 'You', at: this.date(this.nowMs()) }]
+        pax: names.map((n) => ({ name: n, st: { ...st } }))
       }],
       nextId: s.nextId + 1, screen: 'dash', error: '', undo: null, msg: 'Booking ' + code + ' saved.',
       form: { code: '', phone: '', pj: form.pj, names: [''], flights: [{ airline: 'airasia', no: '', from: 'SUB', to: '', dep: '', hours: this.airline('airasia').hours }] }
@@ -605,7 +650,10 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const now = this.nowMs();
-    const screen = s.screen || this.props.screen || 'dash';
+    const user = this.user();
+    const isAdmin = user === 'Admin';
+    const asked = s.screen || this.props.screen || 'dash';
+    const screen = asked === 'activity' && !isAdmin ? 'dash' : asked;
     const lists = { missed: [], now: [], send: [], airport: [], coming: [] };
     const count = { missed: 0, now: 0, send: 0, airport: 0, coming: 0 };
 
@@ -620,17 +668,17 @@ class Component extends DCLogic {
       if (by.now.length) {
         const names = by.now.map((p) => p.name);
         lists.now.push({
-          ...base, url: 'https://www.' + a.site,
+          ...base, url: 'https://www.' + a.site, site: () => this.record({ what: 'Opened ' + a.name + ' website', code: b.code, route: base.route }),
           closesIn: this.left(t.closes - now),
           closesText: t.known ? this.date(t.closes) : 'Closing time not set, using departure',
           copy: () => this.copy(b.code),
           copyLabel: s.copied === b.code ? 'Copied' : 'Copy ' + b.code,
-          many: names.length > 1,
+          many: names.length > 1, sizeText: b.pax.length === 1 ? 'One booking, 1 passenger' : 'One booking, ' + b.pax.length + ' passengers',
           all: () => this.mark(b.id, f.id, names, 'checked'),
           pax: by.now.map((p) => ({ name: p.name, done: () => this.mark(b.id, f.id, [p.name], 'checked'), airport: () => this.mark(b.id, f.id, [p.name], 'airport') }))
         });
       }
-      const why = { wait: 'Not marked as checked in', checked: 'Boarding pass not marked as sent', airport: 'Not marked as told to use the airport counter' };
+      const why = { wait: 'Not marked as checked in', checked: 'Boarding pass not marked as sent', airport: 'Not marked as told to check in at airport' };
       by.missed.forEach((p) => {
         const key = b.id + '-' + f.id + '-' + p.name;
         lists.missed.push({
@@ -668,13 +716,13 @@ class Component extends DCLogic {
     const chips = {
       wait: ['Waiting', '#E9EBEF', '#3E4553'], now: ['Check in now', '#FFC627', '#15171C'],
       checked: ['Checked in, pass not sent', '#FFF1C2', '#4A3900'], sent: ['Boarding pass sent', '#D9F2E3', '#0B5D3B'],
-      airport: ['Must check in at airport', '#FBDDD3', '#7A2410'], told: ['Told: airport counter', '#D9F2E3', '#0B5D3B'],
+      airport: ['Must check in at airport', '#FBDDD3', '#7A2410'], told: ['Told to check in at airport', '#D9F2E3', '#0B5D3B'],
       late: ['Online check-in closed', '#FBDDD3', '#7A2410'],
       missed: ['Missed', '#8C1D18', '#FFFFFF'], closed: ['Missed, explained', '#E9EBEF', '#3E4553']
     };
     const b = s.bookings.find((x) => x.id === s.openId) || s.bookings[0];
     const detail = {
-      log: b.log, pj: b.pj, setPj: (e) => this.setPj(b.id, e.target.value),
+      pj: b.pj, setPj: (e) => this.setPj(b.id, e.target.value),
       flights: b.flights.map((f) => {
         const t = this.times(f);
         const a = this.airline(f.airline);
@@ -686,7 +734,7 @@ class Component extends DCLogic {
             const g = this.group(st, t);
             const key = g === 'missed' ? 'missed' : st === 'wait' ? (g === 'now' ? 'now' : g === 'airport' ? 'late' : 'wait') : st;
             const act = (label, to, main) => ({ label: label, bg: main ? '#15171C' : '#FFFFFF', ink: main ? '#FFFFFF' : '#15171C', go: () => this.mark(b.id, f.id, [p.name], to) });
-            const acts = { now: [act('Checked in', 'checked', true), act('Airport', 'airport', false)], send: [act('Boarding pass sent', 'sent', true)], airport: [act('Passenger told', 'told', true)] }[g] || [];
+            const acts = { now: [act('Checked in', 'checked', true), act('Check in at airport', 'airport', false)], send: [act('Boarding pass sent', 'sent', true)], airport: [act('Passenger told', 'told', true)] }[g] || [];
             return { name: p.name, status: chips[key][0], bg: chips[key][1], ink: chips[key][2], acts: acts };
           })
         };
@@ -734,7 +782,7 @@ class Component extends DCLogic {
       bad: !n.ok, canSend: n.ok && all.length > 0, sendLabel: s.sent ? 'Send again' : "Send tonight's list",
       cc: people.join(', ') || 'nobody',
       subject: all.length ? "Tonight's list: " + n.must.length + ' must do, ' + n.wait.length + ' can wait (' + people.join(', ') + ')' : 'Nothing to do before you open again',
-      send: () => this.setState({ sent: this.date(now), msg: 'Sample sent to the master inbox, with a copy to ' + people.join(', ') + '. No real email went out.', undo: null }),
+      send: () => { this.record({ what: "Sent tonight's list" }); this.setState({ sent: this.date(now), msg: 'Sample sent to the master inbox, with a copy to ' + people.join(', ') + '. No real email went out.', undo: null }); },
       groups: [
         { title: 'Must do tonight', hint: 'The deadline is before, or within 2 hours after, you open again.', ink: '#8C1D18', items: n.must, empty: !n.must.length },
         { title: 'Can wait until you open', hint: 'There is still time after you open again.', ink: '#15171C', items: n.wait, empty: !n.wait.length }
@@ -745,7 +793,15 @@ class Component extends DCLogic {
       : late
         ? { title: "Closing time: send tonight's list before you turn off the laptop", text: n.must.length + ' must be done tonight.', button: "Send tonight's list", bg: '#FFC627', edge: '#15171C' }
         : { title: "Before closing, send tonight's list", text: 'One email to the master inbox, with a copy to each PJ.', button: "Send tonight's list", bg: '#FFFFFF', edge: '#FFFFFF' };
+    const lines = s.activity.filter((x) => (!s.whoFilter || x.who === s.whoFilter) && (!s.kindFilter || x.checkin));
+    const activity = {
+      who: s.whoFilter, kind: s.kindFilter, empty: !lines.length,
+      setWho: (e) => this.setState({ whoFilter: e.target.value }), setKind: (e) => this.setState({ kindFilter: e.target.value }),
+      countText: lines.length === 1 ? '1 click' : lines.length + ' clicks',
+      rows: lines.map((x) => ({ at: this.date(x.ms), who: x.who, what: x.what, name: x.name || '-', code: x.code || '-', route: x.route }))
+    };
     const heads = {
+      activity: ['Activity', 'Only Admin can open this page. The newest click is first, and nothing can be deleted.'],
       tonight: ["Tonight's email", 'One email before you close. It names the PJ for everything that is not finished.'],
       dash: [count.now === 1 ? '1 passenger to check in now' : count.now + ' passengers to check in now', 'The closest deadline is always first. Sample data.'],
       add: ['Add booking', 'One booking code, with everyone and every flight in it. Sample data.'],
@@ -756,29 +812,31 @@ class Component extends DCLogic {
     const dark = { bg: '#1D2027', edge: '#3A3F4A', ink: '#FFFFFF' };
     return {
       title: heads[screen][0], sub: heads[screen][1],
-      isDash: screen === 'dash', isAdd: screen === 'add', isDetail: screen === 'detail', isAirlines: screen === 'airlines', isTonight: screen === 'tonight',
+      isDash: screen === 'dash', isAdd: screen === 'add', isDetail: screen === 'detail', isAirlines: screen === 'airlines', isTonight: screen === 'tonight', isActivity: screen === 'activity',
+      isAdmin: isAdmin, user: user, activity: activity, goActivity: () => this.go('activity'), lineActivity: line('activity'),
+      setUser: (e) => { const u = e.target.value; this.setState((q) => ({ user: u, msg: '', undo: null, form: u === 'Admin' ? q.form : { ...q.form, pj: u } })); },
       lineDash: line('dash'), lineAdd: line('add'), lineAirlines: line('airlines'), lineTonight: line('tonight'),
       goTonight: () => this.goTonight(), clock: this.clock(), setClock: (e) => this.setState({ clock: e.target.value, msg: '', undo: null }),
       night: night, band: band,
       goDash: () => this.go('dash'), goAdd: () => this.go('add'), goAirlines: () => this.go('airlines'),
       tiles: (count.missed ? [{ n: count.missed, label: 'Missed', bg: '#8C1D18', edge: '#C9524A', ink: '#FFFFFF' }] : []).concat([
         { n: count.now, label: 'Check in now', bg: '#FFC627', edge: '#FFC627', ink: '#15171C' },
-        { n: count.send, label: 'Send pass', ...dark }, { n: count.airport, label: 'Airport', ...dark }, { n: count.coming, label: 'Coming up', ...dark }
+        { n: count.send, label: 'Send pass', ...dark }, { n: count.airport, label: 'Check in at airport', ...dark }, { n: count.coming, label: 'Coming up', ...dark }
       ]),
       missed: lists.missed, hasMissed: lists.missed.length > 0,
       msg: s.msg, msgDisplay: s.msg ? 'flex' : 'none', canUndo: !!s.undo,
-      undo: () => this.setState((q) => ({ bookings: q.undo || q.bookings, undo: null, msg: 'Undone.' })),
+      undo: () => this.undoLast(),
       now: lists.now, noNow: !lists.now.length, coming: lists.coming,
       follow: [
         { title: '2 · Send boarding pass', hint: 'Checked in, but the passenger does not have it yet.', rows: lists.send, empty: !lists.send.length },
-        { title: '3 · Airport check-in', hint: 'Online check-in failed or closed. Tell the passenger to go to the counter.', rows: lists.airport, empty: !lists.airport.length }
+        { title: '3 · Check in at airport', hint: 'Online check-in failed or closed. Tell the passenger to check in at the airport.', rows: lists.airport, empty: !lists.airport.length }
       ],
       detail: detail, form: formView, error: s.error, hasError: !!s.error,
       airlines: s.airlines.map((a) => ({
         ...a, url: 'https://www.' + a.site, okText: a.ok ? 'Checked' : 'Not yet',
-        setHours: (e) => setAir(a.id, { hours: e.target.value }),
-        setCloses: (e) => setAir(a.id, { closes: e.target.value }),
-        toggle: () => setAir(a.id, { ok: !a.ok })
+        setHours: (e) => { this.record({ what: a.name + ': reminder set to ' + (e.target.value || 'empty') + ' hours', key: 'h-' + a.id }); setAir(a.id, { hours: e.target.value }); },
+        setCloses: (e) => { this.record({ what: a.name + ': closing set to ' + (e.target.value || 'empty') + ' hours', key: 'c-' + a.id }); setAir(a.id, { closes: e.target.value }); },
+        toggle: () => { this.record({ what: a.name + (a.ok ? ': unticked' : ': ticked') + ' "Checked by staff"' }); setAir(a.id, { ok: !a.ok }); }
       }))
     };
   }

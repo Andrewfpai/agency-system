@@ -16,7 +16,7 @@ Staff check passengers in by hand on each airline's website. Every airline opens
 - A Missed list for flights that left before everything was finished, kept until someone writes what happened
 - A person in charge (*penanggung jawab*, PJ) for every booking
 - One email before closing time, listing what must be done tonight and what can wait
-- A history of who did what
+- An Activity page, for the admin only, that shows who clicked what and when
 
 ## Preview
 
