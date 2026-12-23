@@ -1,0 +1,30 @@
+# Office data: never commit real customer information
+*.mp4
+*.mov
+*.xlsx
+*.xls
+*.csv
+*.sql
+*.dump
+*.bak
+/data/
+/backups/
+/scans/
+
+# Passwords and settings for one computer
+.env
+.env.*
+!.env.example
+application-local.*
+
+# Java and Maven
+target/
+*.class
+*.log
+
+# Editors and system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
