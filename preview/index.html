@@ -10,93 +10,95 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap">
 <style>
 body{margin:0}
 </style>
 </helmet>
-<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #E2EDEB; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #20302D">
-<aside aria-label="Menu" style="flex: 1 1 232px; box-sizing: border-box; background: #3B5752; color: #FFFFFF">
-<div style="position: sticky; top: 0; box-sizing: border-box; padding: 26px 18px 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #E2ECED; font-family: 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #253A39">
+<aside aria-label="Menu" style="flex: 1 1 232px; box-sizing: border-box; background: #425C5B; color: #FFFFFF">
+<div style="position: sticky; top: 0; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="box-sizing: border-box; padding: 26px 20px 24px; background: #3E5754; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; align-items: center; gap: 11px; padding: 0 4px">
-<span style="display: flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #CF9F3A"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><g transform="rotate(-35 12 12)"><path d="M21 12l-8-1.5L9 4H7l2 6.2-4 .3L3.5 9H2l1 3-1 3h1.5L5 13.5l4 .3L7 20h2l4-6.5z" fill="#20302D"/></g></svg></span>
+<span style="display: flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #C99D34"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><g transform="rotate(-35 12 12)"><path d="M21 12l-8-1.5L9 4H7l2 6.2-4 .3L3.5 9H2l1 3-1 3h1.5L5 13.5l4 .3L7 20h2l4-6.5z" fill="#253A39"/></g></svg></span>
 <span style="font-weight: 700; font-size: 16px">[YOUR AGENCY]</span>
 </div>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px">
-<button type="button" onClick="{{ goDash }}" style="flex: 1 1 150px; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: {{ lineDash }}; color: {{ inkDash }}; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; text-align: left; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3.5" y="3.5" width="7" height="8" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="3.5" y="14.5" width="7" height="6" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/></svg>Dashboard</button>
-<button type="button" onClick="{{ goAdd }}" style="flex: 1 1 150px; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: {{ lineAdd }}; color: {{ inkAdd }}; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; text-align: left; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>Add booking</button>
-<button type="button" onClick="{{ goAirlines }}" style="flex: 1 1 150px; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: {{ lineAirlines }}; color: {{ inkAirlines }}; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; text-align: left; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M21 12l-8-1.5L9 4H7l2 6.2-4 .3L3.5 9H2l1 3-1 3h1.5L5 13.5l4 .3L7 20h2l4-6.5z"/></svg>Airlines</button>
-<button type="button" onClick="{{ goTonight }}" style="flex: 1 1 150px; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: {{ lineTonight }}; color: {{ inkTonight }}; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; text-align: left; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg>Tonight's email</button>
+<div style="display: flex; align-items: flex-end; gap: 14px">
+<span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; width: 50px; height: 50px; border-radius: 50%; border: 2px solid #C99D34; outline: 1px solid rgba(235,207,142,.35); outline-offset: 3px; font-weight: 700; font-size: 16px">{{ userInitial }}</span>
+<label style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: #D3E0DF">Signed in as
+<select value="{{ user }}" onChange="{{ setUser }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #7A9593; border-radius: 12px; background: #34494A; color: #FFFFFF; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"><option value="Fitri">Fitri</option><option value="Wulan">Wulan</option><option value="Tono">Tono</option><option value="Admin">Admin</option></select></label>
+</div>
+</div>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 18px 16px">
+<button type="button" onClick="{{ goDash }}" style="flex: 1 1 150px; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: {{ lineDash }}; color: {{ inkDash }}; letter-spacing: .02em; font: 600 15px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; text-align: left; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D9AE48" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3.5" y="3.5" width="7" height="8" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="3.5" y="14.5" width="7" height="6" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/></svg>Dashboard</button>
+<button type="button" onClick="{{ goAdd }}" style="flex: 1 1 150px; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: {{ lineAdd }}; color: {{ inkAdd }}; letter-spacing: .02em; font: 600 15px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; text-align: left; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D9AE48" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>Add booking</button>
+<button type="button" onClick="{{ goAirlines }}" style="flex: 1 1 150px; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: {{ lineAirlines }}; color: {{ inkAirlines }}; letter-spacing: .02em; font: 600 15px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; text-align: left; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D9AE48" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M21 12l-8-1.5L9 4H7l2 6.2-4 .3L3.5 9H2l1 3-1 3h1.5L5 13.5l4 .3L7 20h2l4-6.5z"/></svg>Airlines</button>
+<button type="button" onClick="{{ goTonight }}" style="flex: 1 1 150px; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: {{ lineTonight }}; color: {{ inkTonight }}; letter-spacing: .02em; font: 600 15px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; text-align: left; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D9AE48" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg>Tonight's email</button>
 <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ goActivity }}" style="flex: 1 1 150px; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: {{ lineActivity }}; color: {{ inkActivity }}; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; text-align: left; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Activity</button>
+<button type="button" onClick="{{ goActivity }}" style="flex: 1 1 150px; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: {{ lineActivity }}; color: {{ inkActivity }}; letter-spacing: .02em; font: 600 15px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; text-align: left; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D9AE48" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Activity</button>
 </sc-if>
 </nav>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 20px; border-top: 1px solid #577570">
-<div style="flex: 1 1 150px; display: flex; align-items: flex-end; gap: 10px">
-<span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #CF9F3A; font-weight: 700; font-size: 16px">{{ userInitial }}</span>
-<label style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: #D5E3E0">Signed in as
-<select value="{{ user }}" onChange="{{ setUser }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #7F9993; border-radius: 12px; background: #2F4743; color: #FFFFFF; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif"><option value="Fitri">Fitri</option><option value="Wulan">Wulan</option><option value="Tono">Tono</option><option value="Admin">Admin</option></select></label>
-</div>
-<label style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: #D5E3E0">Preview time
-<select value="{{ clock }}" onChange="{{ setClock }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #7F9993; border-radius: 12px; background: #2F4743; color: #FFFFFF; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif"><option value="2026-12-29T10:00">Tue 29 Dec, 10:00</option><option value="2026-12-29T17:00">Tue 29 Dec, 17:00</option></select></label>
+<div style="margin: 0 20px; padding: 18px 0 24px; border-top: 1px solid #5B7876; display: flex">
+<label style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: #D3E0DF">Preview time
+<select value="{{ clock }}" onChange="{{ setClock }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #7A9593; border-radius: 12px; background: #34494A; color: #FFFFFF; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"><option value="2026-12-29T10:00">Tue 29 Dec, 10:00</option><option value="2026-12-29T17:00">Tue 29 Dec, 17:00</option></select></label>
 </div>
 </div>
 </aside>
 
-<main style="flex: 999 1 640px; min-width: 0; box-sizing: border-box; padding: 34px clamp(16px, 2.6vw, 36px) 56px">
+<main style="flex: 999 1 640px; min-width: 0; box-sizing: border-box; padding: 34px clamp(16px, 2.6vw, 36px) 56px; background: radial-gradient(circle at calc(100% - 60px) -70px, #D2E2E2 0 270px, transparent 271px) no-repeat">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h1 style="margin: 0; font-weight: 700; font-size: 32px; line-height: 1.12; letter-spacing: -.02em">{{ title }}</h1>
-<p style="margin: 0; font-size: 16px; line-height: 1.45; color: #566A66">{{ sub }}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; color: #546A69">{{ sub }}</p>
 </div>
-<div role="status" style="display: {{ msgDisplay }}; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 8px 8px 8px 18px; border-radius: 12px; background: #3B5752; color: #FFFFFF">
+<div role="status" style="display: {{ msgDisplay }}; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 8px 8px 8px 18px; border-radius: 12px; background: #425C5B; color: #FFFFFF">
 <span style="font-size: 15px; font-weight: 500; padding: 8px 0">{{ msg }}</span>
 <sc-if value="{{ canUndo }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ undo }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #CF9F3A; color: #20302D; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">Undo</button>
+<button type="button" onClick="{{ undo }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #C99D34; color: #253A39; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">Undo</button>
 </sc-if>
 </div>
 
 <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; border-radius: 24px; background: #FFFFFF">
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
 <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="4">
-<div style="flex: 1 1 135px; display: flex; align-items: center; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 8px 18px; border-radius: 22px; background: {{ t.bg }}; color: {{ t.ink }}">
-<span style="font-weight: 700; font-size: 30px; line-height: 1; color: {{ t.num }}">{{ t.n }}</span>
-<span style="font-size: 13.5px; font-weight: 600; line-height: 1.25">{{ t.label }}</span>
+<div style="position: relative; overflow: hidden; flex: 1 1 140px; box-sizing: border-box; min-height: 104px; padding: 16px 20px; border-radius: 18px; background: {{ t.bg }}; color: #FFFFFF; box-shadow: 0 22px 44px -30px rgba(37,58,57,.45); display: flex; flex-direction: column; justify-content: space-between; gap: 8px"><svg aria-hidden="true" viewBox="0 0 240 90" preserveAspectRatio="xMaxYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%"><g fill="none" stroke="#FFFFFF" stroke-opacity=".2"><path d="M90 -5C104 22 138 14 152 34S178 70 206 62 236 40 250 44"/><path d="M106 -5C120 14 148 6 164 26S188 56 210 50 236 28 250 32"/><path d="M124 -5C136 6 160 0 176 18S198 44 216 38 238 18 250 20"/><path d="M72 -5C86 32 126 24 140 44S170 84 202 76 236 54 250 58"/><path d="M50 -5C66 42 112 36 126 56S158 98 198 90 236 68 250 72"/></g></svg>
+<span style="position: relative; font-size: 15px; font-weight: 600">{{ t.label }}</span>
+<span style="position: relative; font-weight: 700; font-size: 34px; line-height: 1">{{ t.n }}</span>
 </div>
 </sc-for>
 </div>
-<section aria-label="Tonight's email" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px; border-radius: 22px; border: 2px solid {{ band.edge }}; background: {{ band.bg }}">
+<section aria-label="Tonight's email" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px; border-radius: 20px; background: {{ band.bg }}; color: {{ band.ink }}; box-shadow: 0 22px 44px -30px rgba(37,58,57,.45)">
 <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 16px; font-weight: 600">{{ band.title }}</span>
-<span style="font-size: 14px; color: #3C504C">{{ band.text }}</span>
+<span style="font-size: 14px">{{ band.text }}</span>
 </div>
-<button type="button" onClick="{{ goTonight }}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: #3B5752; color: #FFFFFF; font: 600 15px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">{{ band.button }}</button>
+<button type="button" onClick="{{ goTonight }}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: {{ band.act }}; color: {{ band.actInk }}; font: 600 15px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">{{ band.button }}</button>
 </section>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px 24px">
 <div style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 30px">
 <sc-if value="{{ hasMissed }}" hint-placeholder-val="{{ false }}">
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<h2 style="margin: 0; font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: #9C3526">Missed</h2>
-<p style="margin: 0; font-size: 14px; color: #3C504C">The flight has left and this was not finished. Write what happened to close it.</p>
+<h2 style="margin: 0; font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: #8E372B">Missed</h2>
+<p style="margin: 0; font-size: 14px; color: #3D5352">The flight has left and this was not finished. Write what happened to close it.</p>
 </div>
-<div style="background: #FFFFFF; border: 2px solid #9C3526; border-radius: 22px; padding: 4px 20px">
+<div style="background: #FFFFFF; border: 2px solid #8E372B; border-radius: 20px; padding: 4px 20px">
 <sc-for list="{{ missed }}" as="x" hint-placeholder-count="1">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 0; border-bottom: 1px solid #DCE7E4">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 0; border-bottom: 1px solid #E3EBEB">
 <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 16px; font-weight: 600">{{ x.name }}</span>
-<span style="font-size: 14px; font-weight: 600; color: #9C3526">{{ x.why }}</span>
-<span style="font-size: 13.5px; color: #566A66">{{ x.route }}, {{ x.airline }}, departed {{ x.depText }}</span>
-<span style="font-size: 13.5px; color: #566A66">WhatsApp {{ x.phone }} · PJ: {{ x.pj }}</span>
+<span style="font-size: 14px; font-weight: 600; color: #8E372B">{{ x.why }}</span>
+<span style="font-size: 13.5px; color: #546A69">{{ x.route }}, {{ x.airline }}, departed {{ x.depText }}</span>
+<span style="font-size: 13.5px; color: #546A69">WhatsApp {{ x.phone }} · PJ: {{ x.pj }}</span>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">What happened?
-<input type="text" aria-label="What happened to {{ x.name }}?" placeholder="Example: checked in at the airport" value="{{ x.note }}" onChange="{{ x.setNote }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 500 16px 'Plus Jakarta Sans', system-ui, sans-serif"></label>
-<sc-if value="{{ x.error }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #9C3526; font-size: 14px; font-weight: 600">Write what happened first.</p></sc-if>
+<input type="text" aria-label="What happened to {{ x.name }}?" placeholder="Example: checked in at the airport" value="{{ x.note }}" onChange="{{ x.setNote }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 500 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"></label>
+<sc-if value="{{ x.error }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #8E372B; font-size: 14px; font-weight: 600">Write what happened first.</p></sc-if>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 4px">
-<button type="button" onClick="{{ x.open }}" aria-label="Details for {{ x.name }}" style="min-height: 46px; padding: 0 10px; border: 0; background: transparent; color: #20302D; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; text-decoration: underline; cursor: pointer">Details</button>
-<button type="button" onClick="{{ x.close }}" aria-label="Save and close: {{ x.name }}" style="min-height: 46px; padding: 0 16px; border: 0; border-radius: 999px; background: #9C3526; color: #FFFFFF; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">Save and close</button>
+<button type="button" onClick="{{ x.open }}" aria-label="Details for {{ x.name }}" style="min-height: 46px; padding: 0 10px; border: 0; background: transparent; color: #253A39; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; text-decoration: underline; cursor: pointer">Details</button>
+<button type="button" onClick="{{ x.close }}" aria-label="Save and close: {{ x.name }}" style="min-height: 46px; padding: 0 16px; border: 0; border-radius: 999px; background: #8E372B; color: #FFFFFF; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">Save and close</button>
 </div>
 </div>
 </sc-for>
@@ -108,39 +110,39 @@ body{margin:0}
 <sc-if value="{{ noNow }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 20px; border-radius: 14px; background: #FFFFFF; font-size: 15px">Nobody to check in right now.</p></sc-if>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <sc-for list="{{ now }}" as="f" hint-placeholder-count="3">
-<article style="display: flex; flex-wrap: wrap; background: #FFFFFF; border-radius: 22px; overflow: hidden">
+<article style="display: flex; flex-wrap: wrap; background: #FFFFFF; border-radius: 20px; overflow: hidden; box-shadow: 0 22px 44px -30px rgba(37,58,57,.45)">
 <div style="flex: 999 1 330px; min-width: 0; box-sizing: border-box; padding: 20px 24px 18px; display: flex; flex-direction: column; gap: 14px">
 <h3 aria-label="{{ f.route }}" style="margin: 0; display: flex; align-items: center; gap: 14px">
-<span style="font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: -.01em">{{ f.from }}</span>
-<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px"><svg aria-hidden="true" viewBox="0 0 170 38" style="display: block; width: 100%; max-width: 170px; height: auto"><path d="M6 33 Q85 -9 164 33" fill="none" stroke="#CF9F3A" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="6" cy="33" r="4" fill="#CF9F3A"/><circle cx="164" cy="33" r="4" fill="none" stroke="#CF9F3A" stroke-width="2"/><g transform="translate(73 0)"><path d="M21 12l-8-1.5L9 4H7l2 6.2-4 .3L3.5 9H2l1 3-1 3h1.5L5 13.5l4 .3L7 20h2l4-6.5z" fill="#3B5752"/></g></svg><span style="font-size: 13.5px; font-weight: 600; text-align: center">{{ f.airline }} {{ f.no }}</span></span>
-<span style="font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: -.01em">{{ f.to }}</span>
+<span style="font-weight: 600; font-size: 30px; line-height: 1; letter-spacing: .03em">{{ f.from }}</span>
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px"><svg aria-hidden="true" viewBox="0 0 170 38" style="display: block; width: 100%; max-width: 170px; height: auto"><path d="M6 33 Q85 -9 164 33" fill="none" stroke="#C99D34" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="6" cy="33" r="4" fill="#C99D34"/><circle cx="164" cy="33" r="4" fill="none" stroke="#C99D34" stroke-width="2"/><g transform="translate(73 0)"><path d="M21 12l-8-1.5L9 4H7l2 6.2-4 .3L3.5 9H2l1 3-1 3h1.5L5 13.5l4 .3L7 20h2l4-6.5z" fill="#425C5B"/></g></svg><span style="font-size: 13.5px; font-weight: 600; text-align: center">{{ f.airline }} {{ f.no }}</span></span>
+<span style="font-weight: 600; font-size: 30px; line-height: 1; letter-spacing: .03em">{{ f.to }}</span>
 </h3>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; font-size: 14px; color: #566A66"><span style="display: flex; flex-direction: column; gap: 2px"><span>Departs {{ f.depText }}</span><span>{{ f.sizeText }}</span></span><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: #E2EDEB; color: #20302D; font-size: 13.5px; font-weight: 600">PJ: {{ f.pj }}</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; font-size: 14px; color: #546A69"><span style="display: flex; flex-direction: column; gap: 2px"><span>Departs {{ f.depText }}</span><span>{{ f.sizeText }}</span></span><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: #E2ECED; color: #253A39; font-size: 13.5px; font-weight: 600">PJ: {{ f.pj }}</span></div>
 <div style="display: flex; flex-direction: column">
 <sc-for list="{{ f.pax }}" as="p" hint-placeholder-count="1">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 0; border-top: 1px solid #DCE7E4">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 0; border-top: 1px solid #E3EBEB">
 <span style="flex: 1 1 105px; font-size: 15px; font-weight: 600">{{ p.name }}</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" onClick="{{ p.done }}" aria-label="Checked in: {{ p.name }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #3B5752; color: #FFFFFF; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">Checked in</button>
-<button type="button" onClick="{{ p.airport }}" aria-label="Check in at airport: {{ p.name }}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #7C938E; border-radius: 999px; background: #FFFFFF; color: #20302D; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">Check in at airport</button>
+<button type="button" onClick="{{ p.done }}" aria-label="Checked in: {{ p.name }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #425C5B; color: #FFFFFF; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">Checked in</button>
+<button type="button" onClick="{{ p.airport }}" aria-label="Check in at airport: {{ p.name }}" style="min-height: 44px; padding: 0 14px; border: 1px solid #A9BDBC; border-radius: 999px; background: #FFFFFF; color: #253A39; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">Check in at airport</button>
 </div>
 </div>
 </sc-for>
 </div>
 <sc-if value="{{ f.many }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ f.all }}" style="min-height: 44px; border: 1.5px dashed #7C938E; border-radius: 999px; background: #F1F7F5; color: #20302D; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">All checked in</button>
+<button type="button" onClick="{{ f.all }}" style="min-height: 44px; border: 1.5px dashed #8BA09F; border-radius: 999px; background: #F4F8F8; color: #253A39; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">All checked in</button>
 </sc-if>
 </div>
-<div style="position: relative; flex: 1 1 190px; box-sizing: border-box; padding: 22px 20px 14px; background: #FBF3DF; border-left: 2px dashed #D9BE80; display: flex; flex-direction: column; gap: 16px"><span aria-hidden="true" style="position: absolute; left: -12px; top: -11px; width: 22px; height: 22px; border-radius: 50%; background: #E2EDEB"></span><span aria-hidden="true" style="position: absolute; left: -12px; bottom: -11px; width: 22px; height: 22px; border-radius: 50%; background: #E2EDEB"></span>
+<div style="position: relative; flex: 1 1 190px; box-sizing: border-box; padding: 22px 20px 14px; border-left: 2px dashed #C9D8D7; display: flex; flex-direction: column; gap: 16px"><span aria-hidden="true" style="position: absolute; left: -12px; top: -11px; width: 22px; height: 22px; border-radius: 50%; background: #E2ECED"></span><span aria-hidden="true" style="position: absolute; left: -12px; bottom: -11px; width: 22px; height: 22px; border-radius: 50%; background: #E2ECED"></span>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 13.5px; font-weight: 600">Online check-in closes in</span>
-<span style="font: 700 23px/1.2 'Plus Jakarta Sans', system-ui, sans-serif">{{ f.closesIn }}</span>
+<span style="font-size: 13.5px; font-weight: 600">Check-in closes in</span>
+<span style="font: 700 24px/1.2 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; color: #8A6716">{{ f.closesIn }}</span>
 <span style="font-size: 13.5px; font-weight: 500">{{ f.closesText }}</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<button type="button" onClick="{{ f.copy }}" aria-label="Copy booking code {{ f.code }}" style="min-height: 44px; border: 1.5px solid #3B5752; border-radius: 999px; background: transparent; color: #20302D; font: 700 14px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">{{ f.copyLabel }}</button>
-<a href="{{ f.url }}" target="_blank" rel="noopener" onClick="{{ f.site }}" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; background: #CF9F3A; color: #20302D; font-weight: 600; font-size: 14px; text-decoration: none">Open airline site</a>
-<button type="button" onClick="{{ f.open }}" aria-label="Details of booking {{ f.code }}" style="min-height: 44px; border: 0; background: transparent; color: #20302D; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; text-decoration: underline; cursor: pointer">Details</button>
+<button type="button" onClick="{{ f.copy }}" aria-label="Copy booking code {{ f.code }}" style="min-height: 44px; border: 1.5px solid #425C5B; border-radius: 999px; background: transparent; color: #253A39; font: 700 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">{{ f.copyLabel }}</button>
+<a href="{{ f.url }}" target="_blank" rel="noopener" onClick="{{ f.site }}" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; background: #C99D34; color: #253A39; font-weight: 700; font-size: 14px; text-decoration: none">Open airline site</a>
+<button type="button" onClick="{{ f.open }}" aria-label="Details of booking {{ f.code }}" style="min-height: 44px; border: 0; background: transparent; color: #253A39; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; text-decoration: underline; cursor: pointer">Details</button>
 </div>
 </div>
 </article>
@@ -153,20 +155,20 @@ body{margin:0}
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-direction: column; gap: 2px">
 <h2 style="margin: 0; font-weight: 700; font-size: 20px; letter-spacing: -.01em">{{ g.title }}</h2>
-<p style="margin: 0; font-size: 14px; color: #566A66">{{ g.hint }}</p>
+<p style="margin: 0; font-size: 14px; color: #546A69">{{ g.hint }}</p>
 </div>
-<div style="background: #FFFFFF; border-radius: 22px; padding: 4px 20px">
+<div style="background: #FFFFFF; border-radius: 20px; box-shadow: 0 22px 44px -30px rgba(37,58,57,.45); padding: 4px 20px">
 <sc-if value="{{ g.empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 18px 0; font-size: 15px">Nothing waiting here.</p></sc-if>
 <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="2">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 14px 0; border-bottom: 1px solid #DCE7E4">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 14px 0; border-bottom: 1px solid #E3EBEB">
 <div style="flex: 1 1 190px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 16px; font-weight: 600">{{ r.name }}</span>
-<span style="font-size: 13.5px; color: #566A66">{{ r.info }}</span>
-<span style="font-size: 13.5px; color: #566A66">WhatsApp {{ r.phone }} · PJ: {{ r.pj }}</span>
+<span style="font-size: 13.5px; color: #546A69">{{ r.info }}</span>
+<span style="font-size: 13.5px; color: #546A69">WhatsApp {{ r.phone }} · PJ: {{ r.pj }}</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 4px">
-<button type="button" onClick="{{ r.open }}" aria-label="Details for {{ r.name }}" style="min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: #20302D; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; text-decoration: underline; cursor: pointer">Details</button>
-<button type="button" onClick="{{ r.act }}" aria-label="{{ r.actLabel }}: {{ r.name }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #3B5752; color: #FFFFFF; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">{{ r.actLabel }}</button>
+<button type="button" onClick="{{ r.open }}" aria-label="Details for {{ r.name }}" style="min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: #253A39; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; text-decoration: underline; cursor: pointer">Details</button>
+<button type="button" onClick="{{ r.act }}" aria-label="{{ r.actLabel }}: {{ r.name }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #425C5B; color: #FFFFFF; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">{{ r.actLabel }}</button>
 </div>
 </div>
 </sc-for>
@@ -176,88 +178,100 @@ body{margin:0}
 </div>
 
 </div>
-<section style="flex: 1 1 290px; min-width: 0; box-sizing: border-box; padding: 22px 22px 10px; border-radius: 22px; background: #3B5752; color: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
+<div style="flex: 1 1 290px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{ map.show }}" hint-placeholder-val="{{ true }}">
+<section style="box-sizing: border-box; padding: 22px 22px 18px; border-radius: 20px; background: linear-gradient(170deg, #4B6766, #3E5754); color: #FFFFFF; box-shadow: 0 22px 44px -30px rgba(37,58,57,.45); display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-weight: 700; font-size: 18px">Where they fly</h2>
+<p style="margin: 0; font-size: 14px; color: #D3E0DF">Every flight still on this page.</p>
+<div role="img" aria-label="{{ map.text }}" style="position: relative; margin-top: 12px">
+<svg aria-hidden="true" viewBox="0 0 288 166" style="display: block; width: 100%; height: auto; overflow: visible"><path d="M47 2h0M249.5 2h0M254 2h0M258.5 2h0M263 2h0M267.5 2h0M272 2h0M51.5 6.5h0M56 6.5h0M60.5 6.5h0M195.5 6.5h0M200 6.5h0M263 6.5h0M267.5 6.5h0M272 6.5h0M51.5 11h0M56 11h0M60.5 11h0M65 11h0M191 11h0M195.5 11h0M200 11h0M204.5 11h0M6.5 15.5h0M11 15.5h0M15.5 15.5h0M51.5 15.5h0M56 15.5h0M60.5 15.5h0M65 15.5h0M69.5 15.5h0M186.5 15.5h0M191 15.5h0M195.5 15.5h0M200 15.5h0M204.5 15.5h0M209 15.5h0M213.5 15.5h0M6.5 20h0M11 20h0M15.5 20h0M20 20h0M24.5 20h0M51.5 20h0M56 20h0M60.5 20h0M65 20h0M69.5 20h0M74 20h0M182 20h0M186.5 20h0M191 20h0M195.5 20h0M200 20h0M204.5 20h0M209 20h0M213.5 20h0M11 24.5h0M15.5 24.5h0M20 24.5h0M24.5 24.5h0M29 24.5h0M56 24.5h0M60.5 24.5h0M65 24.5h0M69.5 24.5h0M74 24.5h0M173 24.5h0M177.5 24.5h0M182 24.5h0M186.5 24.5h0M191 24.5h0M195.5 24.5h0M200 24.5h0M204.5 24.5h0M15.5 29h0M20 29h0M24.5 29h0M29 29h0M33.5 29h0M56 29h0M60.5 29h0M65 29h0M69.5 29h0M74 29h0M168.5 29h0M173 29h0M177.5 29h0M182 29h0M186.5 29h0M191 29h0M195.5 29h0M200 29h0M204.5 29h0M20 33.5h0M24.5 33.5h0M29 33.5h0M33.5 33.5h0M38 33.5h0M56 33.5h0M60.5 33.5h0M65 33.5h0M69.5 33.5h0M74 33.5h0M164 33.5h0M168.5 33.5h0M173 33.5h0M177.5 33.5h0M182 33.5h0M186.5 33.5h0M191 33.5h0M195.5 33.5h0M200 33.5h0M204.5 33.5h0M24.5 38h0M29 38h0M33.5 38h0M38 38h0M42.5 38h0M60.5 38h0M65 38h0M69.5 38h0M74 38h0M155 38h0M159.5 38h0M164 38h0M168.5 38h0M173 38h0M177.5 38h0M182 38h0M186.5 38h0M191 38h0M195.5 38h0M200 38h0M204.5 38h0M29 42.5h0M33.5 42.5h0M38 42.5h0M42.5 42.5h0M47 42.5h0M65 42.5h0M69.5 42.5h0M74 42.5h0M141.5 42.5h0M146 42.5h0M150.5 42.5h0M155 42.5h0M159.5 42.5h0M164 42.5h0M168.5 42.5h0M173 42.5h0M177.5 42.5h0M182 42.5h0M186.5 42.5h0M191 42.5h0M195.5 42.5h0M200 42.5h0M204.5 42.5h0M33.5 47h0M38 47h0M42.5 47h0M47 47h0M51.5 47h0M56 47h0M74 47h0M78.5 47h0M132.5 47h0M137 47h0M141.5 47h0M146 47h0M150.5 47h0M155 47h0M159.5 47h0M164 47h0M168.5 47h0M173 47h0M177.5 47h0M182 47h0M186.5 47h0M191 47h0M195.5 47h0M200 47h0M204.5 47h0M209 47h0M38 51.5h0M42.5 51.5h0M47 51.5h0M51.5 51.5h0M56 51.5h0M60.5 51.5h0M128 51.5h0M132.5 51.5h0M137 51.5h0M141.5 51.5h0M146 51.5h0M150.5 51.5h0M155 51.5h0M159.5 51.5h0M164 51.5h0M168.5 51.5h0M173 51.5h0M177.5 51.5h0M182 51.5h0M186.5 51.5h0M191 51.5h0M195.5 51.5h0M200 51.5h0M204.5 51.5h0M209 51.5h0M213.5 51.5h0M263 51.5h0M267.5 51.5h0M42.5 56h0M47 56h0M51.5 56h0M56 56h0M60.5 56h0M65 56h0M69.5 56h0M128 56h0M132.5 56h0M137 56h0M141.5 56h0M146 56h0M150.5 56h0M155 56h0M159.5 56h0M164 56h0M168.5 56h0M173 56h0M177.5 56h0M182 56h0M186.5 56h0M191 56h0M195.5 56h0M200 56h0M204.5 56h0M209 56h0M227 56h0M231.5 56h0M236 56h0M240.5 56h0M245 56h0M249.5 56h0M254 56h0M258.5 56h0M263 56h0M42.5 60.5h0M47 60.5h0M51.5 60.5h0M56 60.5h0M60.5 60.5h0M65 60.5h0M69.5 60.5h0M128 60.5h0M132.5 60.5h0M137 60.5h0M141.5 60.5h0M146 60.5h0M150.5 60.5h0M155 60.5h0M159.5 60.5h0M164 60.5h0M168.5 60.5h0M173 60.5h0M177.5 60.5h0M182 60.5h0M186.5 60.5h0M191 60.5h0M195.5 60.5h0M200 60.5h0M222.5 60.5h0M227 60.5h0M231.5 60.5h0M47 65h0M51.5 65h0M56 65h0M60.5 65h0M65 65h0M69.5 65h0M74 65h0M132.5 65h0M137 65h0M141.5 65h0M146 65h0M150.5 65h0M155 65h0M159.5 65h0M164 65h0M168.5 65h0M173 65h0M177.5 65h0M182 65h0M186.5 65h0M191 65h0M195.5 65h0M200 65h0M222.5 65h0M227 65h0M51.5 69.5h0M56 69.5h0M60.5 69.5h0M65 69.5h0M69.5 69.5h0M74 69.5h0M132.5 69.5h0M137 69.5h0M141.5 69.5h0M146 69.5h0M150.5 69.5h0M155 69.5h0M159.5 69.5h0M164 69.5h0M168.5 69.5h0M173 69.5h0M177.5 69.5h0M182 69.5h0M186.5 69.5h0M191 69.5h0M195.5 69.5h0M222.5 69.5h0M227 69.5h0M51.5 74h0M56 74h0M60.5 74h0M65 74h0M69.5 74h0M74 74h0M78.5 74h0M137 74h0M141.5 74h0M146 74h0M150.5 74h0M155 74h0M159.5 74h0M164 74h0M168.5 74h0M173 74h0M177.5 74h0M182 74h0M186.5 74h0M191 74h0M195.5 74h0M222.5 74h0M227 74h0M231.5 74h0M236 74h0M240.5 74h0M245 74h0M56 78.5h0M60.5 78.5h0M65 78.5h0M69.5 78.5h0M74 78.5h0M78.5 78.5h0M83 78.5h0M137 78.5h0M141.5 78.5h0M146 78.5h0M150.5 78.5h0M155 78.5h0M159.5 78.5h0M164 78.5h0M168.5 78.5h0M173 78.5h0M177.5 78.5h0M182 78.5h0M186.5 78.5h0M191 78.5h0M218 78.5h0M222.5 78.5h0M227 78.5h0M231.5 78.5h0M236 78.5h0M240.5 78.5h0M56 83h0M60.5 83h0M65 83h0M69.5 83h0M74 83h0M78.5 83h0M83 83h0M87.5 83h0M137 83h0M141.5 83h0M146 83h0M150.5 83h0M155 83h0M159.5 83h0M164 83h0M168.5 83h0M173 83h0M177.5 83h0M182 83h0M186.5 83h0M191 83h0M218 83h0M222.5 83h0M227 83h0M231.5 83h0M236 83h0M240.5 83h0M60.5 87.5h0M65 87.5h0M69.5 87.5h0M74 87.5h0M78.5 87.5h0M83 87.5h0M87.5 87.5h0M92 87.5h0M137 87.5h0M141.5 87.5h0M146 87.5h0M150.5 87.5h0M155 87.5h0M159.5 87.5h0M164 87.5h0M168.5 87.5h0M173 87.5h0M177.5 87.5h0M182 87.5h0M186.5 87.5h0M191 87.5h0M218 87.5h0M222.5 87.5h0M227 87.5h0M231.5 87.5h0M236 87.5h0M240.5 87.5h0M65 92h0M69.5 92h0M74 92h0M78.5 92h0M83 92h0M87.5 92h0M92 92h0M96.5 92h0M146 92h0M150.5 92h0M155 92h0M159.5 92h0M164 92h0M168.5 92h0M173 92h0M177.5 92h0M182 92h0M186.5 92h0M191 92h0M222.5 92h0M227 92h0M240.5 92h0M245 92h0M281 92h0M285.5 92h0M65 96.5h0M69.5 96.5h0M74 96.5h0M78.5 96.5h0M83 96.5h0M87.5 96.5h0M92 96.5h0M96.5 96.5h0M173 96.5h0M177.5 96.5h0M182 96.5h0M222.5 96.5h0M227 96.5h0M240.5 96.5h0M245 96.5h0M285.5 96.5h0M69.5 101h0M74 101h0M78.5 101h0M83 101h0M87.5 101h0M92 101h0M96.5 101h0M222.5 101h0M227 101h0M240.5 101h0M245 101h0M249.5 101h0M74 105.5h0M78.5 105.5h0M83 105.5h0M87.5 105.5h0M92 105.5h0M96.5 105.5h0M222.5 105.5h0M227 105.5h0M83 110h0M87.5 110h0M92 110h0M96.5 110h0M222.5 110h0M227 110h0M87.5 114.5h0M92 114.5h0M96.5 114.5h0M101 119h0M105.5 119h0M110 119h0M96.5 123.5h0M101 123.5h0M105.5 123.5h0M110 123.5h0M114.5 123.5h0M119 123.5h0M141.5 123.5h0M146 123.5h0M150.5 123.5h0M101 128h0M105.5 128h0M110 128h0M114.5 128h0M119 128h0M123.5 128h0M128 128h0M132.5 128h0M137 128h0M141.5 128h0M146 128h0M150.5 128h0M155 128h0M159.5 128h0M164 128h0M119 132.5h0M123.5 132.5h0M128 132.5h0M132.5 132.5h0M137 132.5h0M141.5 132.5h0M146 132.5h0M150.5 132.5h0M155 132.5h0M159.5 132.5h0M164 132.5h0M168.5 132.5h0M173 132.5h0M146 137h0M150.5 137h0M155 137h0M159.5 137h0M164 137h0M168.5 137h0M173 137h0M177.5 137h0M182 137h0M240.5 137h0M245 137h0M249.5 137h0M182 141.5h0M191 141.5h0M200 141.5h0M204.5 141.5h0M209 141.5h0M213.5 141.5h0M227 141.5h0M231.5 141.5h0M236 141.5h0M240.5 141.5h0M245 141.5h0M249.5 141.5h0M276.5 141.5h0M281 141.5h0M285.5 141.5h0M267.5 146h0M272 146h0M276.5 146h0M218 150.5h0M222.5 150.5h0M263 150.5h0M267.5 150.5h0M227 155h0M258.5 155h0M263 155h0" fill="none" stroke="#93ABA9" stroke-opacity=".62" stroke-width="2.1" stroke-linecap="round"/><path d="{{ map.arcs }}" fill="none" stroke="#E0B34A" stroke-width="1.5" stroke-linecap="round"/><path d="{{ map.dots }}" fill="none" stroke="#F0C869" stroke-width="7" stroke-linecap="round"/></svg>
+<sc-for list="{{ map.places }}" as="k" hint-placeholder-count="5"><span aria-hidden="true" style="position: absolute; left: {{ k.x }}; top: {{ k.y }}; transform: {{ k.shift }}; font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: .02em">{{ k.code }}</span></sc-for>
+</div>
+</section>
+</sc-if>
+<section style="box-sizing: border-box; padding: 22px 22px 10px; border-radius: 20px; background: #3E5754; color: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
 <h2 style="margin: 0; font-weight: 700; font-size: 20px; letter-spacing: -.01em">Coming up</h2>
-<p style="margin: 0; font-size: 13.5px; color: #D5E3E0">Check-in is not open yet.</p>
+<p style="margin: 0; font-size: 13.5px; color: #D3E0DF">Check-in is not open yet.</p>
 <sc-for list="{{ coming }}" as="c" hint-placeholder-count="3">
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px; padding: 18px 0 2px; border-top: 1px dashed #7F9993">
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px; padding: 18px 0 2px; border-top: 1px dashed #7A9593">
 <div style="display: flex; flex-direction: column; gap: 2px">
 <span style="font-weight: 700; font-size: 16px; color: {{ c.ink }}">{{ c.when }}</span>
-<span style="font-size: 13.5px; color: #D5E3E0">{{ c.opensText }}</span>
+<span style="font-size: 13.5px; color: #D3E0DF">{{ c.opensText }}</span>
 </div>
-<div role="img" aria-label="{{ c.route }}" style="display: flex; align-items: flex-end; gap: 10px"><span style="font-weight: 700; font-size: 20px; line-height: 1">{{ c.from }}</span><span style="flex: 1 1 0; min-width: 0; display: flex; justify-content: center"><svg aria-hidden="true" viewBox="0 0 170 38" style="display: block; width: 100%; max-width: 130px; height: auto"><path d="M6 33 Q85 -9 164 33" fill="none" stroke="#CF9F3A" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="6" cy="33" r="4" fill="#CF9F3A"/><circle cx="164" cy="33" r="4" fill="none" stroke="#CF9F3A" stroke-width="2"/><g transform="translate(73 0)"><path d="M21 12l-8-1.5L9 4H7l2 6.2-4 .3L3.5 9H2l1 3-1 3h1.5L5 13.5l4 .3L7 20h2l4-6.5z" fill="#FFFFFF"/></g></svg></span><span style="font-weight: 700; font-size: 20px; line-height: 1">{{ c.to }}</span></div>
-<div style="display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; line-height: 1.4; color: #D5E3E0">
+<div role="img" aria-label="{{ c.route }}" style="display: flex; align-items: flex-end; gap: 10px"><span style="font-weight: 700; font-size: 20px; line-height: 1">{{ c.from }}</span><span style="flex: 1 1 0; min-width: 0; display: flex; justify-content: center"><svg aria-hidden="true" viewBox="0 0 170 38" style="display: block; width: 100%; max-width: 130px; height: auto"><path d="M6 33 Q85 -9 164 33" fill="none" stroke="#C99D34" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="6" cy="33" r="4" fill="#C99D34"/><circle cx="164" cy="33" r="4" fill="none" stroke="#C99D34" stroke-width="2"/><g transform="translate(73 0)"><path d="M21 12l-8-1.5L9 4H7l2 6.2-4 .3L3.5 9H2l1 3-1 3h1.5L5 13.5l4 .3L7 20h2l4-6.5z" fill="#FFFFFF"/></g></svg></span><span style="font-weight: 700; font-size: 20px; line-height: 1">{{ c.to }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; line-height: 1.4; color: #D3E0DF">
 <span style="font-size: 15px; font-weight: 600; color: #FFFFFF">{{ c.names }}</span>
 <span>{{ c.airline }} {{ c.no }}, departs {{ c.depText }}</span>
 <span>Booking {{ c.code }} · PJ: {{ c.pj }}</span>
 </div>
-<button type="button" onClick="{{ c.open }}" aria-label="Details of booking {{ c.code }}" style="align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; text-decoration: underline; cursor: pointer">Details</button>
+<button type="button" onClick="{{ c.open }}" aria-label="Details of booking {{ c.code }}" style="align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; text-decoration: underline; cursor: pointer">Details</button>
 </div>
 </sc-for>
 </section>
+</div>
 </div>
 </sc-if>
 
 <sc-if value="{{ isAdd }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
-<div style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 26px 28px; background: #FFFFFF; border-radius: 22px; display: flex; flex-direction: column; gap: 26px">
+<div style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 26px 28px; background: #FFFFFF; border-radius: 20px; box-shadow: 0 22px 44px -30px rgba(37,58,57,.45); display: flex; flex-direction: column; gap: 26px">
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Booking code
-<input type="text" value="{{ form.code }}" onChange="{{ form.setCode }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 700 16px 'Plus Jakarta Sans', system-ui, sans-serif; text-transform: uppercase"></label>
+<input type="text" value="{{ form.code }}" onChange="{{ form.setCode }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 700 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; text-transform: uppercase"></label>
 <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">WhatsApp number
-<input type="tel" value="{{ form.phone }}" onChange="{{ form.setPhone }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 500 16px 'Plus Jakarta Sans', system-ui, sans-serif"></label>
+<input type="tel" value="{{ form.phone }}" onChange="{{ form.setPhone }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 500 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"></label>
 <label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Penanggung jawab (PJ)
-<select value="{{ form.pj }}" onChange="{{ form.setPj }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 500 16px 'Plus Jakarta Sans', system-ui, sans-serif"><option value="Fitri">Fitri</option><option value="Wulan">Wulan</option><option value="Tono">Tono</option></select></label>
+<select value="{{ form.pj }}" onChange="{{ form.setPj }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 500 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"><option value="Fitri">Fitri</option><option value="Wulan">Wulan</option><option value="Tono">Tono</option></select></label>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-weight: 700; font-size: 18px; letter-spacing: -.01em">Passengers</h2>
 <sc-for list="{{ form.names }}" as="n" hint-placeholder-count="2">
 <div style="display: flex; gap: 8px">
-<input type="text" aria-label="{{ n.label }}" placeholder="Full name, as on the ticket" value="{{ n.value }}" onChange="{{ n.set }}" style="flex: 1 1 0; min-width: 0; box-sizing: border-box; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 500 16px 'Plus Jakarta Sans', system-ui, sans-serif">
+<input type="text" aria-label="{{ n.label }}" placeholder="Full name, as on the ticket" value="{{ n.value }}" onChange="{{ n.set }}" style="flex: 1 1 0; min-width: 0; box-sizing: border-box; min-height: 46px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 500 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif">
 <sc-if value="{{ n.canRemove }}" hint-placeholder-val="{{ true }}">
-<button type="button" onClick="{{ n.remove }}" aria-label="Remove {{ n.label }}" style="min-height: 46px; padding: 0 14px; border: 0; border-radius: 999px; background: #E2EDEB; color: #20302D; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">Remove</button>
+<button type="button" onClick="{{ n.remove }}" aria-label="Remove {{ n.label }}" style="min-height: 46px; padding: 0 14px; border: 0; border-radius: 999px; background: #E2ECED; color: #253A39; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">Remove</button>
 </sc-if>
 </div>
 </sc-for>
-<button type="button" onClick="{{ form.addName }}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1.5px dashed #7C938E; border-radius: 999px; background: #F1F7F5; color: #20302D; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">Add another passenger</button>
+<button type="button" onClick="{{ form.addName }}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1.5px dashed #8BA09F; border-radius: 999px; background: #F4F8F8; color: #253A39; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">Add another passenger</button>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-weight: 700; font-size: 18px; letter-spacing: -.01em">Flights</h2>
 <sc-for list="{{ form.flights }}" as="l" hint-placeholder-count="2">
-<fieldset style="margin: 0; min-width: 0; padding: 14px 16px 16px; border: 1.5px solid #C3D3CF; border-radius: 12px">
+<fieldset style="margin: 0; min-width: 0; padding: 14px 16px 16px; border: 1.5px solid #CBDFDE; border-radius: 12px">
 <legend style="padding: 0 6px; font-size: 14px; font-weight: 600">{{ l.label }}</legend>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <label style="flex: 2 1 130px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Airline
-<select value="{{ l.airline }}" onChange="{{ l.setAirline }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 10px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 500 16px 'Plus Jakarta Sans', system-ui, sans-serif"><option value="airasia">AirAsia</option><option value="citilink">Citilink</option><option value="garuda">Garuda Indonesia</option><option value="lion">Lion Air</option><option value="scoot">Scoot</option><option value="transnusa">TransNusa</option></select></label>
+<select value="{{ l.airline }}" onChange="{{ l.setAirline }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 10px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 500 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"><option value="airasia">AirAsia</option><option value="citilink">Citilink</option><option value="garuda">Garuda Indonesia</option><option value="lion">Lion Air</option><option value="scoot">Scoot</option><option value="transnusa">TransNusa</option></select></label>
 <label style="flex: 1 1 80px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Flight no.
-<input type="text" value="{{ l.no }}" onChange="{{ l.setNo }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 500 16px 'Plus Jakarta Sans', system-ui, sans-serif"></label>
+<input type="text" value="{{ l.no }}" onChange="{{ l.setNo }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 500 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"></label>
 <label style="flex: 1 1 62px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">From
-<input type="text" maxlength="3" value="{{ l.from }}" onChange="{{ l.setFrom }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 700 16px 'Plus Jakarta Sans', system-ui, sans-serif; text-transform: uppercase"></label>
+<input type="text" maxlength="3" value="{{ l.from }}" onChange="{{ l.setFrom }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 700 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; text-transform: uppercase"></label>
 <label style="flex: 1 1 62px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">To
-<input type="text" maxlength="3" value="{{ l.to }}" onChange="{{ l.setTo }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 700 16px 'Plus Jakarta Sans', system-ui, sans-serif; text-transform: uppercase"></label>
-<label style="flex: 2 1 195px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Departure date and time
-<input type="datetime-local" value="{{ l.dep }}" onChange="{{ l.setDep }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 500 16px 'Plus Jakarta Sans', system-ui, sans-serif"></label>
+<input type="text" maxlength="3" value="{{ l.to }}" onChange="{{ l.setTo }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 700 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; text-transform: uppercase"></label>
+<label style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Departure date and time
+<input type="datetime-local" value="{{ l.dep }}" onChange="{{ l.setDep }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 500 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"></label>
 <label style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Remind, hours before
-<input type="number" min="1" max="720" value="{{ l.hours }}" onChange="{{ l.setHours }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FBF3DF; color: #20302D; font: 700 16px 'Plus Jakarta Sans', system-ui, sans-serif"></label>
+<input type="number" min="1" max="720" value="{{ l.hours }}" onChange="{{ l.setHours }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #C99D34; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 700 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"></label>
 </div>
 <sc-if value="{{ l.canRemove }}" hint-placeholder-val="{{ true }}">
-<button type="button" onClick="{{ l.remove }}" aria-label="Remove {{ l.label }}" style="margin-top: 12px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: #E2EDEB; color: #20302D; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">Remove flight</button>
+<button type="button" onClick="{{ l.remove }}" aria-label="Remove {{ l.label }}" style="margin-top: 12px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: #E2ECED; color: #253A39; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">Remove flight</button>
 </sc-if>
 </fieldset>
 </sc-for>
-<button type="button" onClick="{{ form.addFlight }}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1.5px dashed #7C938E; border-radius: 999px; background: #F1F7F5; color: #20302D; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">Add another flight</button>
+<button type="button" onClick="{{ form.addFlight }}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1.5px dashed #8BA09F; border-radius: 999px; background: #F4F8F8; color: #253A39; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">Add another flight</button>
 </div>
 </div>
-<aside aria-label="What happens after saving" style="flex: 1 1 290px; box-sizing: border-box; padding: 24px 22px; border-radius: 22px; background: #3B5752; color: #FFFFFF; display: flex; flex-direction: column; gap: 18px">
+<aside aria-label="What happens after saving" style="flex: 1 1 290px; box-sizing: border-box; padding: 24px 22px; border-radius: 20px; background: #425C5B; color: #FFFFFF; display: flex; flex-direction: column; gap: 18px">
 <h2 style="margin: 0; font-weight: 700; font-size: 19px; letter-spacing: -.01em">Shows on the dashboard</h2>
 <sc-for list="{{ form.flights }}" as="s" hint-placeholder-count="2">
-<div style="display: flex; flex-direction: column; gap: 3px; padding-top: 14px; border-top: 1px dashed #7F9993">
+<div style="display: flex; flex-direction: column; gap: 3px; padding-top: 14px; border-top: 1px dashed #7A9593">
 <span style="font-size: 14px; font-weight: 600">{{ s.label }}: {{ s.route }}</span>
-<span style="font: 700 17px/1.35 'Plus Jakarta Sans', system-ui, sans-serif">{{ s.shows }}</span>
+<span style="font: 700 17px/1.35 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif">{{ s.shows }}</span>
 </div>
 </sc-for>
-<sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; color: #9C3526; font-size: 14px; font-weight: 600">{{ error }}</p></sc-if>
-<button type="button" onClick="{{ form.save }}" style="min-height: 50px; border: 0; border-radius: 999px; background: #CF9F3A; color: #20302D; font: 600 16px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">Save booking</button>
+<sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; color: #8E372B; font-size: 14px; font-weight: 600">{{ error }}</p></sc-if>
+<button type="button" onClick="{{ form.save }}" style="min-height: 50px; border: 0; border-radius: 999px; background: #C99D34; color: #253A39; font: 600 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">Save booking</button>
 </aside>
 </div>
 </sc-if>
@@ -266,19 +280,19 @@ body{margin:0}
 <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <sc-for list="{{ detail.flights }}" as="d" hint-placeholder-count="2">
-<section style="background: #FFFFFF; border-radius: 22px; overflow: hidden">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 16px 22px; background: #3B5752; color: #FFFFFF">
-<h2 style="margin: 0; font: 700 23px 'Plus Jakarta Sans', system-ui, sans-serif">{{ d.route }}</h2>
-<div style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><span>{{ d.airline }} {{ d.no }}, departs {{ d.depText }}</span><span style="color: #F3D58C; font-weight: 600">{{ d.windowText }}</span></div>
+<section style="background: #FFFFFF; border-radius: 20px; box-shadow: 0 22px 44px -30px rgba(37,58,57,.45); overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 16px 22px; background: #425C5B; color: #FFFFFF">
+<h2 style="margin: 0; font: 700 23px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif">{{ d.route }}</h2>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><span>{{ d.airline }} {{ d.no }}, departs {{ d.depText }}</span><span style="color: #EBCF8E; font-weight: 600">{{ d.windowText }}</span></div>
 </div>
 <div style="padding: 4px 22px 8px">
 <sc-for list="{{ d.pax }}" as="q" hint-placeholder-count="4">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; min-height: 48px; padding: 12px 0; border-bottom: 1px solid #DCE7E4">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; min-height: 48px; padding: 12px 0; border-bottom: 1px solid #E3EBEB">
 <span style="flex: 1 1 150px; font-size: 16px; font-weight: 600">{{ q.name }}</span>
 <span style="padding: 5px 12px; border-radius: 999px; background: {{ q.bg }}; color: {{ q.ink }}; font-size: 13.5px; font-weight: 600">{{ q.status }}</span>
 <div style="flex: 1 1 240px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
 <sc-for list="{{ q.acts }}" as="a" hint-placeholder-count="2">
-<button type="button" onClick="{{ a.go }}" aria-label="{{ a.label }}: {{ q.name }}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #3B5752; border-radius: 999px; background: {{ a.bg }}; color: {{ a.ink }}; font: 600 14px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">{{ a.label }}</button>
+<button type="button" onClick="{{ a.go }}" aria-label="{{ a.label }}: {{ q.name }}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #425C5B; border-radius: 999px; background: {{ a.bg }}; color: {{ a.ink }}; font: 600 14px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">{{ a.label }}</button>
 </sc-for>
 </div>
 </div>
@@ -287,9 +301,9 @@ body{margin:0}
 </section>
 </sc-for>
 </div>
-<aside aria-label="Person in charge" style="flex: 1 1 290px; box-sizing: border-box; padding: 22px; border-radius: 22px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<aside aria-label="Person in charge" style="flex: 1 1 290px; box-sizing: border-box; padding: 22px; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Penanggung jawab (PJ)
-<select value="{{ detail.pj }}" onChange="{{ detail.setPj }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 500 16px 'Plus Jakarta Sans', system-ui, sans-serif"><option value="Fitri">Fitri</option><option value="Wulan">Wulan</option><option value="Tono">Tono</option></select></label>
+<select value="{{ detail.pj }}" onChange="{{ detail.setPj }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 500 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"><option value="Fitri">Fitri</option><option value="Wulan">Wulan</option><option value="Tono">Tono</option></select></label>
 </aside>
 </div>
 </sc-if>
@@ -300,20 +314,20 @@ body{margin:0}
 <div style="overflow-x: auto; background: #FFFFFF; border-radius: 16px">
 <table style="width: 100%; min-width: 820px; border-collapse: separate; border-spacing: 0; font-size: 15px">
 <thead><tr>
-<th scope="col" style="width: 22%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #3B5752; color: #FFFFFF">Airline</th>
-<th scope="col" style="width: 21%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #3B5752; color: #FFFFFF">Remind, hours before</th>
-<th scope="col" style="width: 21%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #3B5752; color: #FFFFFF">Closes, hours before</th>
-<th scope="col" style="width: 20%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #3B5752; color: #FFFFFF">Website</th>
-<th scope="col" style="width: 16%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #3B5752; color: #FFFFFF">Checked by staff</th>
+<th scope="col" style="width: 22%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #425C5B; color: #FFFFFF">Airline</th>
+<th scope="col" style="width: 21%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #425C5B; color: #FFFFFF">Remind, hours before</th>
+<th scope="col" style="width: 21%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #425C5B; color: #FFFFFF">Closes, hours before</th>
+<th scope="col" style="width: 20%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #425C5B; color: #FFFFFF">Website</th>
+<th scope="col" style="width: 16%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #425C5B; color: #FFFFFF">Checked by staff</th>
 </tr></thead>
 <tbody>
 <sc-for list="{{ airlines }}" as="w" hint-placeholder-count="6">
 <tr>
-<th scope="row" style="padding: 12px 20px; text-align: left; font-weight: 600; border-bottom: 1px solid #DCE7E4">{{ w.name }}</th>
-<td style="padding: 12px 20px; border-bottom: 1px solid #DCE7E4"><input type="number" min="1" max="720" aria-label="Reminder hours for {{ w.name }}" value="{{ w.hours }}" onChange="{{ w.setHours }}" style="box-sizing: border-box; width: 110px; min-height: 44px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 700 16px 'Plus Jakarta Sans', system-ui, sans-serif"></td>
-<td style="padding: 12px 20px; border-bottom: 1px solid #DCE7E4"><input type="number" min="0" max="72" step="0.25" placeholder="Not set" aria-label="Closing hours for {{ w.name }}" value="{{ w.closes }}" onChange="{{ w.setCloses }}" style="box-sizing: border-box; width: 110px; min-height: 44px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 700 16px 'Plus Jakarta Sans', system-ui, sans-serif"></td>
-<td style="padding: 12px 20px; border-bottom: 1px solid #DCE7E4"><a href="{{ w.url }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; color: #20302D; font-weight: 600">{{ w.site }}</a></td>
-<td style="padding: 12px 20px; border-bottom: 1px solid #DCE7E4"><label style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; cursor: pointer"><input type="checkbox" checked="{{ w.ok }}" onChange="{{ w.toggle }}" aria-label="{{ w.name }} checked by staff" style="width: 22px; height: 22px; accent-color: #3B5752">{{ w.okText }}</label></td>
+<th scope="row" style="padding: 12px 20px; text-align: left; font-weight: 600; border-bottom: 1px solid #E3EBEB">{{ w.name }}</th>
+<td style="padding: 12px 20px; border-bottom: 1px solid #E3EBEB"><input type="number" min="1" max="720" aria-label="Reminder hours for {{ w.name }}" value="{{ w.hours }}" onChange="{{ w.setHours }}" style="box-sizing: border-box; width: 110px; min-height: 44px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 700 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"></td>
+<td style="padding: 12px 20px; border-bottom: 1px solid #E3EBEB"><input type="number" min="0" max="72" step="0.25" placeholder="Not set" aria-label="Closing hours for {{ w.name }}" value="{{ w.closes }}" onChange="{{ w.setCloses }}" style="box-sizing: border-box; width: 110px; min-height: 44px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 700 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"></td>
+<td style="padding: 12px 20px; border-bottom: 1px solid #E3EBEB"><a href="{{ w.url }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; color: #253A39; font-weight: 600">{{ w.site }}</a></td>
+<td style="padding: 12px 20px; border-bottom: 1px solid #E3EBEB"><label style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; cursor: pointer"><input type="checkbox" checked="{{ w.ok }}" onChange="{{ w.toggle }}" aria-label="{{ w.name }} checked by staff" style="width: 22px; height: 22px; accent-color: #425C5B">{{ w.okText }}</label></td>
 </tr>
 </sc-for>
 </tbody>
@@ -324,42 +338,42 @@ body{margin:0}
 
 <sc-if value="{{ isTonight }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
-<aside aria-label="Sending" style="flex: 1 1 290px; box-sizing: border-box; padding: 24px 22px; border-radius: 22px; background: #3B5752; color: #FFFFFF; display: flex; flex-direction: column; gap: 18px">
+<aside aria-label="Sending" style="flex: 1 1 290px; box-sizing: border-box; padding: 24px 22px; border-radius: 20px; background: #425C5B; color: #FFFFFF; display: flex; flex-direction: column; gap: 18px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">When do you open again?
-<input type="datetime-local" value="{{ night.reopen }}" onChange="{{ night.setReopen }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 500 16px 'Plus Jakarta Sans', system-ui, sans-serif"></label>
+<input type="datetime-local" value="{{ night.reopen }}" onChange="{{ night.setReopen }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 500 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"></label>
 <p style="margin: 0; font-size: 14px; line-height: 1.45">Before a weekend or holiday, choose the day you are really back. The list then covers every day until then.</p>
-<sc-if value="{{ night.bad }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; color: #9C3526; font-size: 14px; font-weight: 600">Choose a time later than now.</p></sc-if>
+<sc-if value="{{ night.bad }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; color: #8E372B; font-size: 14px; font-weight: 600">Choose a time later than now.</p></sc-if>
 <sc-if value="{{ night.canSend }}" hint-placeholder-val="{{ true }}">
-<button type="button" onClick="{{ night.send }}" style="min-height: 50px; border: 0; border-radius: 999px; background: #CF9F3A; color: #20302D; font: 600 16px 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">{{ night.sendLabel }}</button>
+<button type="button" onClick="{{ night.send }}" style="min-height: 50px; border: 0; border-radius: 999px; background: #C99D34; color: #253A39; font: 600 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif; cursor: pointer">{{ night.sendLabel }}</button>
 </sc-if>
 <p style="margin: 0; font-size: 14px; line-height: 1.45; font-weight: 500">Preview only. No real email is sent.</p>
 </aside>
-<article aria-label="Email preview" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 22px; overflow: hidden">
-<div style="padding: 20px 26px; border-bottom: 1px solid #C3D3CF; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
-<span><span style="color: #566A66">To:</span> [MASTER EMAIL]</span>
-<span><span style="color: #566A66">Copy to:</span> {{ night.cc }}</span>
+<article aria-label="Email preview" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 20px; box-shadow: 0 22px 44px -30px rgba(37,58,57,.45); overflow: hidden">
+<div style="padding: 20px 26px; border-bottom: 1px solid #CBDFDE; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<span><span style="color: #546A69">To:</span> [MASTER EMAIL]</span>
+<span><span style="color: #546A69">Copy to:</span> {{ night.cc }}</span>
 <h2 style="margin: 6px 0 0; font-size: 21px; line-height: 1.3; font-weight: 600">{{ night.subject }}</h2>
 </div>
 <div style="padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 26px">
 <sc-for list="{{ night.groups }}" as="g" hint-placeholder-count="2">
 <section style="display: flex; flex-direction: column; gap: 4px">
 <h3 style="margin: 0; font-weight: 700; font-size: 18px; letter-spacing: -.01em; color: {{ g.ink }}">{{ g.title }}</h3>
-<p style="margin: 0; font-size: 14px; color: #566A66">{{ g.hint }}</p>
+<p style="margin: 0; font-size: 14px; color: #546A69">{{ g.hint }}</p>
 <sc-if value="{{ g.empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 12px 0; font-size: 15px">Nothing here.</p></sc-if>
 <sc-for list="{{ g.items }}" as="m" hint-placeholder-count="2">
-<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid #DCE7E4">
-<div style="flex: 0 0 110px"><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: #E2EDEB; color: #20302D; font-size: 13.5px; font-weight: 600">PJ: {{ m.pj }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid #E3EBEB">
+<div style="flex: 0 0 110px"><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: #E2ECED; color: #253A39; font-size: 13.5px; font-weight: 600">PJ: {{ m.pj }}</span></div>
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 1.4">
 <span style="font-size: 16px; font-weight: 600">{{ m.task }}: {{ m.names }}</span>
 <span>{{ m.airline }} {{ m.no }}, {{ m.route }}, departs {{ m.depText }}</span>
 <span style="font-weight: 600">{{ m.window }}</span>
-<span style="color: #566A66">Booking code {{ m.code }} · WhatsApp {{ m.phone }}</span>
+<span style="color: #546A69">Booking code {{ m.code }} · WhatsApp {{ m.phone }}</span>
 </div>
 </div>
 </sc-for>
 </section>
 </sc-for>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #566A66">After you finish, mark it in the app the next morning. It stays on the dashboard until then.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #546A69">After you finish, mark it in the app the next morning. It stays on the dashboard until then.</p>
 </div>
 </article>
 </div>
@@ -369,28 +383,28 @@ body{margin:0}
 <section style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 20px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Clicked by
-<select value="{{ activity.who }}" onChange="{{ activity.setWho }}" style="min-width: 180px; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 500 16px 'Plus Jakarta Sans', system-ui, sans-serif"><option value="">Everyone</option><option value="Fitri">Fitri</option><option value="Wulan">Wulan</option><option value="Tono">Tono</option><option value="Admin">Admin</option></select></label>
+<select value="{{ activity.who }}" onChange="{{ activity.setWho }}" style="min-width: 180px; min-height: 46px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 500 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"><option value="">Everyone</option><option value="Fitri">Fitri</option><option value="Wulan">Wulan</option><option value="Tono">Tono</option><option value="Admin">Admin</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Show
-<select value="{{ activity.kind }}" onChange="{{ activity.setKind }}" style="min-width: 220px; min-height: 46px; padding: 0 12px; border: 1.5px solid #7C938E; border-radius: 12px; background: #FFFFFF; color: #20302D; font: 500 16px 'Plus Jakarta Sans', system-ui, sans-serif"><option value="checkin">Check-in history</option><option value="">Every button</option></select></label>
-<span style="padding-bottom: 12px; font-size: 14px; color: #3C504C">{{ activity.countText }}</span>
+<select value="{{ activity.kind }}" onChange="{{ activity.setKind }}" style="min-width: 220px; min-height: 46px; padding: 0 12px; border: 1.5px solid #8BA09F; border-radius: 12px; background: #FFFFFF; color: #253A39; font: 500 16px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif"><option value="checkin">Check-in history</option><option value="">Every button</option></select></label>
+<span style="padding-bottom: 12px; font-size: 14px; color: #3D5352">{{ activity.countText }}</span>
 </div>
 <div style="overflow-x: auto; background: #FFFFFF; border-radius: 16px">
 <table style="width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; font-size: 15px">
 <thead><tr>
-<th scope="col" style="width: 18%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #3B5752; color: #FFFFFF">Time</th>
-<th scope="col" style="width: 13%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #3B5752; color: #FFFFFF">Clicked by</th>
-<th scope="col" style="width: 31%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #3B5752; color: #FFFFFF">What they did</th>
-<th scope="col" style="width: 19%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #3B5752; color: #FFFFFF">Passenger</th>
-<th scope="col" style="width: 19%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #3B5752; color: #FFFFFF">Booking</th>
+<th scope="col" style="width: 18%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #425C5B; color: #FFFFFF">Time</th>
+<th scope="col" style="width: 13%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #425C5B; color: #FFFFFF">Clicked by</th>
+<th scope="col" style="width: 31%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #425C5B; color: #FFFFFF">What they did</th>
+<th scope="col" style="width: 19%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #425C5B; color: #FFFFFF">Passenger</th>
+<th scope="col" style="width: 19%; padding: 14px 20px; text-align: left; font-size: 13.5px; background: #425C5B; color: #FFFFFF">Booking</th>
 </tr></thead>
 <tbody>
 <sc-for list="{{ activity.rows }}" as="v" hint-placeholder-count="6">
 <tr>
-<td style="padding: 13px 20px; border-bottom: 1px solid #DCE7E4; font-size: 14px">{{ v.at }}</td>
-<td style="padding: 13px 20px; border-bottom: 1px solid #DCE7E4; font-weight: 600">{{ v.who }}</td>
-<td style="padding: 13px 20px; border-bottom: 1px solid #DCE7E4">{{ v.what }}</td>
-<td style="padding: 13px 20px; border-bottom: 1px solid #DCE7E4">{{ v.name }}</td>
-<td style="padding: 13px 20px; border-bottom: 1px solid #DCE7E4; font-size: 14px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font: 700 15px 'Plus Jakarta Sans', system-ui, sans-serif">{{ v.code }}</span><span style="color: #566A66">{{ v.route }}</span></div></td>
+<td style="padding: 13px 20px; border-bottom: 1px solid #E3EBEB; font-size: 14px">{{ v.at }}</td>
+<td style="padding: 13px 20px; border-bottom: 1px solid #E3EBEB; font-weight: 600">{{ v.who }}</td>
+<td style="padding: 13px 20px; border-bottom: 1px solid #E3EBEB">{{ v.what }}</td>
+<td style="padding: 13px 20px; border-bottom: 1px solid #E3EBEB">{{ v.name }}</td>
+<td style="padding: 13px 20px; border-bottom: 1px solid #E3EBEB; font-size: 14px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font: 700 15px 'Nunito Sans', 'Avenir Next', Avenir, system-ui, sans-serif">{{ v.code }}</span><span style="color: #546A69">{{ v.route }}</span></div></td>
 </tr>
 </sc-for>
 </tbody>
@@ -403,7 +417,7 @@ body{margin:0}
 </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["dash","add","detail","airlines","tonight","activity"],"default":"dash"},"$preview":{"width":1360,"height":1980}}'>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["dash","add","detail","airlines","tonight","activity"],"default":"dash"},"$preview":{"width":1360,"height":2030}}'>
 class Component extends DCLogic {
   state = {
     screen: null, openId: 'b1', msg: '', undo: null, copied: '', error: '', nextId: 100,
@@ -706,10 +720,31 @@ class Component extends DCLogic {
           names: by.coming.length > 2 ? by.coming[0].name + ' and ' + (by.coming.length - 1) + ' others' : by.coming.map((p) => p.name).join(', '),
           when: night ? 'Opens tonight ' + this.two(at.getHours()) + ':' + this.two(at.getMinutes()) : 'In ' + this.left(t.opens - now),
           opensText: night ? "After office hours, goes in tonight's email" : 'Opens ' + this.date(t.opens),
-          ink: night ? '#F3D58C' : '#FFFFFF'
+          ink: night ? '#EBCF8E' : '#FFFFFF'
         });
       }
     }));
+    // Draws the flights that are still open. Airports missing from this list are left off the map.
+    const spots = {
+      SUB: [112.7, -7.3, 'translate(-50%, 9px)'], CGK: [106.7, -6.1, 'translate(calc(-100% - 8px), 2px)'], DPS: [115.2, -8.7, 'translate(8px, -20%)'],
+      BPN: [116.9, -1.3, 'translate(8px, -50%)'], UPG: [119.6, -5.1, 'translate(8px, -50%)'], PKN: [111.7, -2.7, 'translate(calc(-100% - 7px), -60%)'],
+      SIN: [104, 1.4, 'translate(calc(-100% - 7px), 1px)'], KUL: [101.7, 2.7, 'translate(-50%, calc(-100% - 8px))']
+    };
+    const xy = (k) => [(spots[k][0] - 95) * 9, (7 - spots[k][1]) * 9];
+    const legs = [...lists.now, ...lists.send, ...lists.airport, ...lists.coming].filter((x) => spots[x.from] && spots[x.to]);
+    const pairs = [...new Set(legs.map((x) => [x.from, x.to].sort().join('-')))].map((k) => k.split('-'));
+    const codes = [...new Set(pairs.flat())];
+    const map = {
+      show: pairs.length > 0,
+      text: 'Map of open flights: ' + pairs.map((k) => k.join(' and ')).join(', '),
+      arcs: pairs.map(([m, n]) => {
+        const [x1, y1] = xy(m), [x2, y2] = xy(n);
+        const lift = Math.hypot(x2 - x1, y2 - y1) * 0.28 + 6;
+        return 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Q' + ((x1 + x2) / 2).toFixed(1) + ' ' + ((y1 + y2) / 2 - lift).toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+      }).join(''),
+      dots: codes.map((k) => 'M' + xy(k).map((q) => q.toFixed(1)).join(' ') + 'h0').join(''),
+      places: codes.map((k) => ({ code: k, x: (xy(k)[0] / 2.88).toFixed(2) + '%', y: (xy(k)[1] / 1.66).toFixed(2) + '%', shift: spots[k][2] }))
+    };
     lists.missed.sort((x, y) => x.t.dep - y.t.dep);
     lists.now.sort((x, y) => x.t.closes - y.t.closes);
     lists.send.sort((x, y) => x.t.dep - y.t.dep);
@@ -717,11 +752,11 @@ class Component extends DCLogic {
     lists.coming.sort((x, y) => x.t.opens - y.t.opens);
 
     const chips = {
-      wait: ['Waiting', '#E2EDEB', '#3C504C'], now: ['Check in now', '#CF9F3A', '#20302D'],
-      checked: ['Checked in, pass not sent', '#F7EBCB', '#5C430A'], sent: ['Boarding pass sent', '#D3E9DC', '#1F5A40'],
-      airport: ['Must check in at airport', '#F6DDD3', '#7D2F1C'], told: ['Told to check in at airport', '#D3E9DC', '#1F5A40'],
-      late: ['Online check-in closed', '#F6DDD3', '#7D2F1C'],
-      missed: ['Missed', '#9C3526', '#FFFFFF'], closed: ['Missed, explained', '#E2EDEB', '#3C504C']
+      wait: ['Waiting', '#E2ECED', '#3D5352'], now: ['Check in now', '#C99D34', '#253A39'],
+      checked: ['Checked in, pass not sent', '#F3E7CA', '#624A10'], sent: ['Boarding pass sent', '#D5E7E1', '#245248'],
+      airport: ['Must check in at airport', '#F3DDD6', '#7D2F1C'], told: ['Told to check in at airport', '#D5E7E1', '#245248'],
+      late: ['Online check-in closed', '#F3DDD6', '#7D2F1C'],
+      missed: ['Missed', '#8E372B', '#FFFFFF'], closed: ['Missed, explained', '#E2ECED', '#3D5352']
     };
     const b = s.bookings.find((x) => x.id === s.openId) || s.bookings[0];
     const detail = {
@@ -736,7 +771,7 @@ class Component extends DCLogic {
             const st = p.st[f.id];
             const g = this.group(st, t);
             const key = g === 'missed' ? 'missed' : st === 'wait' ? (g === 'now' ? 'now' : g === 'airport' ? 'late' : 'wait') : st;
-            const act = (label, to, main) => ({ label: label, bg: main ? '#3B5752' : '#FFFFFF', ink: main ? '#FFFFFF' : '#20302D', go: () => this.mark(b.id, f.id, [p.name], to) });
+            const act = (label, to, main) => ({ label: label, bg: main ? '#425C5B' : '#FFFFFF', ink: main ? '#FFFFFF' : '#253A39', go: () => this.mark(b.id, f.id, [p.name], to) });
             const acts = { now: [act('Checked in', 'checked', true), act('Check in at airport', 'airport', false)], send: [act('Boarding pass sent', 'sent', true)], airport: [act('Passenger told', 'told', true)] }[g] || [];
             return { name: p.name, status: chips[key][0], bg: chips[key][1], ink: chips[key][2], acts: acts };
           })
@@ -787,15 +822,15 @@ class Component extends DCLogic {
       subject: all.length ? "Tonight's list: " + n.must.length + ' must do, ' + n.wait.length + ' can wait (' + people.join(', ') + ')' : 'Nothing to do before you open again',
       send: () => { this.record({ what: "Sent tonight's list" }); this.setState({ sent: this.date(now), msg: 'Sample sent to the master inbox, with a copy to ' + people.join(', ') + '. No real email went out.', undo: null }); },
       groups: [
-        { title: 'Must do tonight', hint: 'The deadline is before, or within 2 hours after, you open again.', ink: '#9C3526', items: n.must, empty: !n.must.length },
-        { title: 'Can wait until you open', hint: 'There is still time after you open again.', ink: '#20302D', items: n.wait, empty: !n.wait.length }
+        { title: 'Must do tonight', hint: 'The deadline is before, or within 2 hours after, you open again.', ink: '#8E372B', items: n.must, empty: !n.must.length },
+        { title: 'Can wait until you open', hint: 'There is still time after you open again.', ink: '#253A39', items: n.wait, empty: !n.wait.length }
       ]
     };
     const band = s.sent
-      ? { title: "Tonight's list was sent", text: s.sent + '. Send it again if something changed.', button: 'Open the list', bg: '#D3E9DC', edge: '#D3E9DC' }
+      ? { title: "Tonight's list was sent", text: s.sent + '. Send it again if something changed.', button: 'Open the list', bg: '#FFFFFF', ink: '#253A39', act: '#425C5B', actInk: '#FFFFFF' }
       : late
-        ? { title: "Closing time: send tonight's list before you turn off the laptop", text: n.must.length + ' must be done tonight.', button: "Send tonight's list", bg: '#F7E3B4', edge: '#CF9F3A' }
-        : { title: "Before closing, send tonight's list", text: 'One email to the master inbox, with a copy to each PJ.', button: "Send tonight's list", bg: '#FFFFFF', edge: '#FFFFFF' };
+        ? { title: "Closing time: send tonight's list before you turn off the laptop", text: n.must.length + ' must be done tonight.', button: "Send tonight's list", bg: '#3E5754', ink: '#FFFFFF', act: '#C99D34', actInk: '#253A39' }
+        : { title: "Before closing, send tonight's list", text: 'One email to the master inbox, with a copy to each PJ.', button: "Send tonight's list", bg: '#FFFFFF', ink: '#253A39', act: '#425C5B', actInk: '#FFFFFF' };
     const lines = s.activity.filter((x) => (!s.whoFilter || x.who === s.whoFilter) && (!s.kindFilter || x.checkin));
     const activity = {
       who: s.whoFilter, kind: s.kindFilter, empty: !lines.length,
@@ -811,20 +846,20 @@ class Component extends DCLogic {
       detail: ['Booking ' + b.code, 'WhatsApp ' + b.phone + '. Each passenger has their own status for each flight.'],
       airlines: ['Airlines', 'New bookings use these reminder hours. Staff can still change them per flight.']
     };
-    const line = (k) => screen === k ? '#CF9F3A' : 'transparent';
-    const navInk = (k) => screen === k ? '#20302D' : '#FFFFFF';
-    const calm = { bg: '#E2EDEB', ink: '#20302D', num: '#20302D' };
+    const line = (k) => screen === k ? '#E2ECED' : 'transparent';
+    const navInk = (k) => screen === k ? '#253A39' : '#FFFFFF';
+    const calm = { bg: 'linear-gradient(110deg, #3E5754, #4F6C6A)' };
     return {
       title: heads[screen][0], sub: heads[screen][1],
       isDash: screen === 'dash', isAdd: screen === 'add', isDetail: screen === 'detail', isAirlines: screen === 'airlines', isTonight: screen === 'tonight', isActivity: screen === 'activity',
-      isAdmin: isAdmin, user: user, userInitial: user.charAt(0), inkDash: navInk('dash'), inkAdd: navInk('add'), inkAirlines: navInk('airlines'), inkTonight: navInk('tonight'), inkActivity: navInk('activity'), activity: activity, goActivity: () => this.go('activity'), lineActivity: line('activity'),
+      isAdmin: isAdmin, map: map, user: user, userInitial: user.charAt(0), inkDash: navInk('dash'), inkAdd: navInk('add'), inkAirlines: navInk('airlines'), inkTonight: navInk('tonight'), inkActivity: navInk('activity'), activity: activity, goActivity: () => this.go('activity'), lineActivity: line('activity'),
       setUser: (e) => { const u = e.target.value; this.setState((q) => ({ user: u, msg: '', undo: null, form: u === 'Admin' ? q.form : { ...q.form, pj: u } })); },
       lineDash: line('dash'), lineAdd: line('add'), lineAirlines: line('airlines'), lineTonight: line('tonight'),
       goTonight: () => this.goTonight(), clock: this.clock(), setClock: (e) => this.setState({ clock: e.target.value, msg: '', undo: null }),
       night: night, band: band,
       goDash: () => this.go('dash'), goAdd: () => this.go('add'), goAirlines: () => this.go('airlines'),
-      tiles: (count.missed ? [{ n: count.missed, label: 'Missed', bg: '#9C3526', ink: '#FFFFFF', num: '#FFFFFF' }] : []).concat([
-        { n: count.now, label: 'Check in now', bg: '#3B5752', ink: '#FFFFFF', num: '#F3D58C' },
+      tiles: (count.missed ? [{ n: count.missed, label: 'Missed', bg: 'linear-gradient(110deg, #7E2F25, #A4483A)' }] : []).concat([
+        { n: count.now, label: 'Check in now', bg: 'linear-gradient(110deg, #8F6B1D, #C99D34)' },
         { n: count.send, label: 'Send pass', ...calm }, { n: count.airport, label: 'Check in at airport', ...calm }, { n: count.coming, label: 'Coming up', ...calm }
       ]),
       missed: lists.missed, hasMissed: lists.missed.length > 0,
